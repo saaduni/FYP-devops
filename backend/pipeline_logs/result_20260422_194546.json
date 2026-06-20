@@ -1,0 +1,31 @@
+{
+  "deployment_id": "399e72d7-17d2-4635-ad87-d85a90f702af",
+  "deployment_mode": "fullstack_bundle",
+  "status": "partial",
+  "component_runs": [
+    {
+      "componentId": "client",
+      "path": "client",
+      "type": "frontend",
+      "status": "failed",
+      "url": null,
+      "logsRef": null,
+      "startedAt": "2026-04-22T19:55:41.442817",
+      "completedAt": "2026-04-22T20:00:22.965780",
+      "errorDetails": "Docker build failed: FAILED \u2014 Error while executing command: docker build --build-arg CLOUD_NAME=\"dbioagvii\" --build-arg CLOUDINARY_KEY=\"287471222848439\" -t 025277631523.dkr.ecr.us-east-1.amazonaws.com/opsynth-5fca4dd4-5d54-48b4-a129-8d61e349d6aa:latest -f $CODEBUILD_SRC_DIR/client/Dockerfile $CODEBUILD_SRC_DIR/client. Reason: exit status 1"
+    },
+    {
+      "componentId": "server",
+      "path": "server",
+      "type": "backend",
+      "status": "succeeded",
+      "url": "http://opsynth-alb-5fca4dd4-1982896260.us-east-1.elb.amazonaws.com",
+      "logsRef": null,
+      "startedAt": "2026-04-22T19:46:06.353159",
+      "completedAt": "2026-04-22T19:55:41.441649",
+      "errorDetails": null
+    }
+  ],
+  "backend_url": "http://opsynth-alb-5fca4dd4-1982896260.us-east-1.elb.amazonaws.com",
+  "frontend_url": null
+}

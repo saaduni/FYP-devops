@@ -1,0 +1,43 @@
+{
+  "deployment_id": "f3b2b826-40ff-48ac-82e4-af141f63e6e6",
+  "deployment_mode": "fullstack_bundle",
+  "status": "failed",
+  "component_runs": [
+    {
+      "componentId": "client",
+      "path": "client",
+      "type": "frontend",
+      "status": "succeeded",
+      "url": "http://opsynth-alb-a48dd2552d3a-135179567.us-east-1.elb.amazonaws.com",
+      "logsRef": null,
+      "startedAt": "2026-04-22T21:51:03.727798",
+      "completedAt": "2026-04-22T21:57:24.861130",
+      "errorDetails": null
+    },
+    {
+      "componentId": "server",
+      "path": "server",
+      "type": "backend",
+      "status": "succeeded",
+      "url": "http://opsynth-alb-bf6b05685a87-2135376406.us-east-1.elb.amazonaws.com",
+      "logsRef": null,
+      "startedAt": "2026-04-22T21:46:02.311059",
+      "completedAt": "2026-04-22T21:51:03.727798",
+      "errorDetails": null
+    }
+  ],
+  "backend_url": "http://opsynth-alb-bf6b05685a87-2135376406.us-east-1.elb.amazonaws.com",
+  "frontend_url": "http://opsynth-alb-a48dd2552d3a-135179567.us-east-1.elb.amazonaws.com",
+  "health_report": {
+    "backend": {
+      "healthy": false,
+      "url": "http://opsynth-alb-bf6b05685a87-2135376406.us-east-1.elb.amazonaws.com",
+      "details": "Root status 503"
+    },
+    "frontend": {
+      "healthy": false,
+      "url": "http://opsynth-alb-a48dd2552d3a-135179567.us-east-1.elb.amazonaws.com",
+      "details": "Status 503 (attempt 5/5)"
+    }
+  }
+}

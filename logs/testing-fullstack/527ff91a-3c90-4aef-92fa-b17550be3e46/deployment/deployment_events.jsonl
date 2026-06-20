@@ -1,0 +1,33 @@
+{"ts": "2026-05-28T19:13:20.693915", "deployment_id": "216e2101-62ee-4492-b454-0320179ddafd", "stage": "security_agent", "level": "info", "message": "Running security validation..."}
+{"ts": "2026-05-28T19:13:23.099062", "deployment_id": "216e2101-62ee-4492-b454-0320179ddafd", "stage": "deployment_planner", "level": "info", "message": "Agent 1/7: Analyzing requirements and planning resources..."}
+{"ts": "2026-05-28T19:13:25.086937", "deployment_id": "216e2101-62ee-4492-b454-0320179ddafd", "stage": "deployment_planner", "level": "info", "message": "Planning complete: 4 resources, ~72s estimated"}
+{"ts": "2026-05-28T19:13:26.590297", "deployment_id": "216e2101-62ee-4492-b454-0320179ddafd", "stage": "security_agent", "level": "info", "message": "Agent 2/7: Validating security policies..."}
+{"ts": "2026-05-28T19:13:27.957679", "deployment_id": "216e2101-62ee-4492-b454-0320179ddafd", "stage": "security_agent", "level": "info", "message": "Security validated: score 100/100, 0 warnings"}
+{"ts": "2026-05-28T19:13:29.470685", "deployment_id": "216e2101-62ee-4492-b454-0320179ddafd", "stage": "cost_optimizer", "level": "info", "message": "Agent 3/7: Estimating costs and finding savings..."}
+{"ts": "2026-05-28T19:13:30.843912", "deployment_id": "216e2101-62ee-4492-b454-0320179ddafd", "stage": "cost_optimizer", "level": "info", "message": "Cost estimate: $45.67/month"}
+{"ts": "2026-05-28T19:13:32.209419", "deployment_id": "216e2101-62ee-4492-b454-0320179ddafd", "stage": "approval_gate", "level": "info", "message": "Auto-approved: $45.67/mo within $50.00 threshold"}
+{"ts": "2026-05-28T19:13:33.644776", "deployment_id": "216e2101-62ee-4492-b454-0320179ddafd", "stage": "build_agent", "level": "info", "message": "Cloning source repository for build validation..."}
+{"ts": "2026-05-28T19:13:36.242734", "deployment_id": "216e2101-62ee-4492-b454-0320179ddafd", "stage": "build_agent", "level": "info", "message": "Cloning Icecubesaad/testing-fullstack..."}
+{"ts": "2026-05-28T19:13:50.148524", "deployment_id": "216e2101-62ee-4492-b454-0320179ddafd", "stage": "build_agent", "level": "info", "message": "Validating build plan before provisioning infrastructure..."}
+{"ts": "2026-05-28T19:13:52.947164", "deployment_id": "216e2101-62ee-4492-b454-0320179ddafd", "stage": "build_agent", "level": "info", "message": "AI is determining the optimal build configuration..."}
+{"ts": "2026-05-28T19:15:23.976372", "deployment_id": "216e2101-62ee-4492-b454-0320179ddafd", "stage": "build_agent", "level": "info", "message": "AI Dockerfile loop pass 1/4..."}
+{"ts": "2026-05-28T19:16:41.208654", "deployment_id": "216e2101-62ee-4492-b454-0320179ddafd", "stage": "build_agent", "level": "info", "message": "AI Dockerfile loop pass 2/4..."}
+{"ts": "2026-05-28T19:17:47.058475", "deployment_id": "216e2101-62ee-4492-b454-0320179ddafd", "stage": "build_agent", "level": "info", "message": "AI Dockerfile loop pass 3/4..."}
+{"ts": "2026-05-28T19:18:49.925760", "deployment_id": "216e2101-62ee-4492-b454-0320179ddafd", "stage": "build_agent", "level": "info", "message": "AI Dockerfile loop pass 4/4..."}
+{"ts": "2026-05-28T19:19:40.291289", "deployment_id": "216e2101-62ee-4492-b454-0320179ddafd", "stage": "infrastructure_agent", "level": "info", "message": "Agent 5/7: Provisioning AWS infrastructure..."}
+{"ts": "2026-05-28T19:19:50.743875", "deployment_id": "216e2101-62ee-4492-b454-0320179ddafd", "stage": "infrastructure_agent", "level": "info", "message": "✓ ECR repository ready"}
+{"ts": "2026-05-28T19:19:52.105922", "deployment_id": "216e2101-62ee-4492-b454-0320179ddafd", "stage": "infrastructure_agent", "level": "info", "message": "✓ CloudWatch log group ready"}
+{"ts": "2026-05-28T19:19:53.814778", "deployment_id": "216e2101-62ee-4492-b454-0320179ddafd", "stage": "infrastructure_agent", "level": "info", "message": "✓ IAM execution role ready"}
+{"ts": "2026-05-28T19:19:55.166491", "deployment_id": "216e2101-62ee-4492-b454-0320179ddafd", "stage": "infrastructure_agent", "level": "info", "message": "✓ IAM task role ready"}
+{"ts": "2026-05-28T19:19:56.683228", "deployment_id": "216e2101-62ee-4492-b454-0320179ddafd", "stage": "infrastructure_agent", "level": "info", "message": "✓ VPC and subnets configured"}
+{"ts": "2026-05-28T19:20:00.279484", "deployment_id": "216e2101-62ee-4492-b454-0320179ddafd", "stage": "infrastructure_agent", "level": "info", "message": "✓ ECS cluster ready"}
+{"ts": "2026-05-28T19:20:02.634441", "deployment_id": "216e2101-62ee-4492-b454-0320179ddafd", "stage": "infrastructure_agent", "level": "info", "message": "✓ Security group created"}
+{"ts": "2026-05-28T19:20:08.269797", "deployment_id": "216e2101-62ee-4492-b454-0320179ddafd", "stage": "infrastructure_agent", "level": "info", "message": "✓ Application Load Balancer created"}
+{"ts": "2026-05-28T19:20:11.276301", "deployment_id": "216e2101-62ee-4492-b454-0320179ddafd", "stage": "infrastructure_agent", "level": "info", "message": "✓ Target group created (port=80)"}
+{"ts": "2026-05-28T19:20:13.607204", "deployment_id": "216e2101-62ee-4492-b454-0320179ddafd", "stage": "infrastructure_agent", "level": "info", "message": "✓ ALB listener created on port 80"}
+{"ts": "2026-05-28T19:20:20.490976", "deployment_id": "216e2101-62ee-4492-b454-0320179ddafd", "stage": "infrastructure_agent", "level": "info", "message": "✓ ECS task definition registered"}
+{"ts": "2026-05-28T19:20:24.653327", "deployment_id": "216e2101-62ee-4492-b454-0320179ddafd", "stage": "infrastructure_agent", "level": "info", "message": "✓ ECS service created"}
+{"ts": "2026-05-28T19:20:26.753771", "deployment_id": "216e2101-62ee-4492-b454-0320179ddafd", "stage": "infrastructure_agent", "level": "info", "message": "✓ All infrastructure provisioned — ALB URL: http://opsynth-alb-b25828e0c8f3-1441844928.us-east-1.elb.amazonaws.com"}
+{"ts": "2026-05-28T19:20:28.787301", "deployment_id": "216e2101-62ee-4492-b454-0320179ddafd", "stage": "infrastructure_agent", "level": "info", "message": "Infrastructure provisioned: 11 resources created"}
+{"ts": "2026-05-28T19:20:30.179921", "deployment_id": "216e2101-62ee-4492-b454-0320179ddafd", "stage": "build_agent", "level": "info", "message": "Agent 6/7: Building Docker image and pushing to ECR..."}
+{"ts": "2026-05-28T19:20:36.090033", "deployment_id": "216e2101-62ee-4492-b454-0320179ddafd", "stage": "build_agent", "level": "info", "message": "AI is determining the optimal build configuration..."}

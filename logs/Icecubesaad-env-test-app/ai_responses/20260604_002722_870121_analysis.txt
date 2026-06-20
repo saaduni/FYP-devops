@@ -1,0 +1,56 @@
+{
+  "aiSummary": "This is a server-rendered Next.js application that validates environment variable injection. It uses Next.js with TypeScript and React. Deployment should target AWS ECS Fargate with environment variables passed directly from AWS Secrets Manager or Parameter Store.",
+  "appType": "frontend_only",
+  "isDeployable": true,
+  "nonDeployableReason": null,
+  "requiresUserChoice": false,
+  "framework": "Next.js",
+  "language": "TypeScript/JavaScript",
+  "detectedTechStack": "Next.js 14 + TypeScript",
+  "hasFrontend": true,
+  "hasBackend": false,
+  "frontendFramework": "Next.js",
+  "backendFramework": null,
+  "database": null,
+  "isMonorepo": false,
+  "monorepoStructure": null,
+  "hasDockerfile": false,
+  "buildCommand": "next build",
+  "startCommand": "next start -p ${PORT:-3000}",
+  "installCommand": "npm install --include=dev",
+  "packageManager": "npm",
+  "ports": [3000],
+  "envVariables": ["APP_NAME", "APP_VERSION", "ENABLE_ANALYTICS"],
+  "staticFiles": false,
+  "apiRoutes": false,
+  "recommendedDeploymentType": "ecs_app",
+  "buildspec": "version: 0.2\nphases:\n  install:\n    runtime-versions:\n      nodejs: 18\n    commands:\n      - npm install --include=dev\n  build:\n    commands:\n      - npm run build\n  post_build:\n    commands:\n      - echo \"Build completed\"\nartifacts:\n  base-directory: '.'\n  files:\n    - '**/*'\ncache:\n  paths:\n    - 'node_modules/**/*'",
+  "deployableComponents": [
+    {
+      "id": "frontend-001",
+      "name": "Next.js Frontend",
+      "type": "frontend",
+      "framework": "Next.js",
+      "path": "/",
+      "buildCommand": "next build",
+      "startCommand": "next start -p ${PORT:-3000}",
+      "port": 3000,
+      "database": null,
+      "hasApiRoutes": false,
+      "hasDynamicRoutes": false,
+      "recommendedDeploymentType": "ecs_app"
+    }
+  ],
+  "aiRecommendations": [
+    "Deploy this server-rendered Next.js app on AWS ECS Fargate (ARM64, 0.5 vCPU, 1GB RAM) for $15-25/month with auto-scaling and CloudFront CDN for global edge delivery.",
+    "Use AWS Systems Manager Parameter Store or Secrets Manager to inject environment variables (APP_NAME, APP_VERSION, ENABLE_ANALYTICS) securely at runtime.",
+    "Enable CloudFront as a reverse proxy in front of ECS for lower latency and DDoS protection via AWS WAF."
+  ],
+  "securityNotes": [
+    "No .env.example file found — ensure all environment variables are managed via AWS Secrets Manager or Parameter Store.",
+    "Configure AWS WAF on CloudFront to protect against common web vulnerabilities.",
+    "Use IAM roles for ECS task execution to avoid hardcoding AWS credentials."
+  ],
+  "estimatedComplexity": "simple",
+  "codeAnalysisVersion": "3.0"
+}

@@ -1,0 +1,85 @@
+{
+    "aiSummary": "This is a fullstack AI chatbot application with a Next.js frontend and FastAPI backend. The backend integrates with OpenRouter API for LLM chat completions with streaming support, using SQLAlchemy for data persistence. Both components should be deployed on AWS ECS Fargate, with the frontend behind CloudFront CDN and secrets managed via AWS Secrets Manager.",
+    "appType": "fullstack",
+    "isDeployable": true,
+    "nonDeployableReason": null,
+    "requiresUserChoice": true,
+    "framework": "Next.js",
+    "language": "TypeScript/Python",
+    "detectedTechStack": "Next.js + FastAPI + SQLAlchemy + Tailwind CSS + OpenRouter API",
+    "hasFrontend": true,
+    "hasBackend": true,
+    "frontendFramework": "Next.js",
+    "backendFramework": "FastAPI",
+    "database": "SQLite",
+    "isMonorepo": true,
+    "monorepoStructure": {
+        "frontend": "frontend/",
+        "backend": "backend/"
+    },
+    "hasDockerfile": false,
+    "buildCommand": "npm run build",
+    "startCommand": "npm start",
+    "installCommand": "npm install",
+    "packageManager": "npm",
+    "ports": [3000, 8000],
+    "envVariables": [
+        "OPENROUTER_API_KEY",
+        "FRONTEND_URL",
+        "BACKEND_URL",
+        "CORS_ORIGINS",
+        "NEXT_PUBLIC_API_URL",
+        "DATABASE_URL"
+    ],
+    "staticFiles": false,
+    "apiRoutes": true,
+    "recommendedDeploymentType": "ecs_app",
+    "buildspec": "version: 0.2\nphases:\n  install:\n    runtime-versions:\n      nodejs: 18\n    commands:\n      - echo \"Installing all dependencies including devDependencies...\"\n      - cd frontend\n      - npm cache clean --force || true\n      - npm install --include=dev --legacy-peer-deps\n      - npm list --depth=0\n  build:\n    commands:\n      - echo \"Building Next.js application...\"\n      - npm run build\n  post_build:\n    commands:\n      - echo \"Build completed successfully\"\n      - ls -la .next/\nartifacts:\n  files:\n    - '**/*'\n  base-directory: 'frontend'\ncache:\n  paths:\n    - 'frontend/node_modules/**/*'",
+    "deployableComponents": [
+        {
+            "id": "frontend-nextjs",
+            "name": "Frontend",
+            "type": "frontend",
+            "framework": "Next.js",
+            "path": "frontend",
+            "buildCommand": "npm run build",
+            "startCommand": "npm start",
+            "port": 3000,
+            "database": null,
+            "hasApiRoutes": false,
+            "hasDynamicRoutes": false,
+            "recommendedDeploymentType": "ecs_app"
+        },
+        {
+            "id": "backend-fastapi",
+            "name": "Backend",
+            "type": "backend",
+            "framework": "FastAPI",
+            "path": "backend",
+            "buildCommand": "pip install -r requirements.txt",
+            "startCommand": "uvicorn main:app --host 0.0.0.0 --port 8000",
+            "port": 8000,
+            "database": "SQLite",
+            "hasApiRoutes": true,
+            "hasDynamicRoutes": false,
+            "recommendedDeploymentType": "ecs_app"
+        }
+    ],
+    "aiRecommendations": [
+        "Deploy Next.js frontend on AWS ECS Fargate (ARM64, 0.5 vCPU, 1GB RAM) behind Application Load Balancer + CloudFront CDN for $20-35/month.",
+        "Run FastAPI backend on AWS ECS Fargate (ARM64, 0.5 vCPU, 1GB RAM) with auto-scaling for $15-25/month. Streaming endpoints require long-lived connections, making ECS ideal over Lambda.",
+        "Migrate from SQLite to AWS RDS PostgreSQL (db.t3.micro, 1 vCPU, 1GB RAM) for production durability at $15/month, or use AWS DynamoDB for serverless NoSQL at pay-per-request pricing.",
+        "Store OPENROUTER_API_KEY and other secrets in AWS Secrets Manager ($0.40/secret/month) and inject them as environment variables at runtime.",
+        "Use AWS WAF in front of the Application Load Balancer to protect API endpoints from common exploits and rate-limit abuse."
+    ],
+    "securityNotes": [
+        "CRITICAL: .env files detected in both frontend/ and backend/ directories — ensure these are in .gitignore and NEVER committed to version control.",
+        "Store OPENROUTER_API_KEY in AWS Secrets Manager or AWS Systems Manager Parameter Store (SecureString) — never hardcode API keys.",
+        "Configure CORS_ORIGINS to only allow your production frontend domain, not wildcards.",
+        "The /chat/stream endpoint streams responses from OpenRouter — implement rate limiting via AWS WAF or API Gateway to prevent abuse and control costs.",
+        "Add authentication (e.g., AWS Cognito) to protect conversation endpoints from unauthorized access.",
+        "Enable HTTPS-only communication between frontend and backend using AWS ACM certificates on the Application Load Balancer."
+    ],
+    "estimatedComplexity": "moderate",
+    "codeAnalysisVersion": "3.0"
+}

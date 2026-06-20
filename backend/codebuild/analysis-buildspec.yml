@@ -1,0 +1,49 @@
+version: 0.2
+
+phases:
+  install:
+    runtime-versions:
+      python: 3.11
+    commands:
+      - echo "Installing Python dependencies..."
+      - pip install --upgrade pip
+      - pip install requests PyYAML
+      
+  pre_build:
+    commands:
+      - echo "Downloading analysis script from S3..."
+      - aws s3 cp s3://$ANALYSIS_BUCKET/scripts/analyze_repo.py ./analyze_repo.py
+      - chmod +x analyze_repo.py
+      - echo "Repository cloned to $CODEBUILD_SRC_DIR"
+      - ls -la $CODEBUILD_SRC_DIR
+      
+  build:
+    commands:
+      - echo "Running deep repository analysis..."
+      - echo "Repository $CODEBUILD_SOURCE_REPO_URL"
+      - echo "Branch $CODEBUILD_SOURCE_VERSION"
+      - echo "App ID $APP_ID"
+      - |
+        if [ -n "$COMPONENT_PATH" ]; then
+          echo "Analyzing specific component: $COMPONENT_PATH"
+          python analyze_repo.py --repo-path $CODEBUILD_SRC_DIR --output analysis_result.json --app-id $APP_ID --component-path $COMPONENT_PATH
+        else
+          echo "Analyzing full repository"
+          python analyze_repo.py --repo-path $CODEBUILD_SRC_DIR --output analysis_result.json --app-id $APP_ID
+        fi
+      - echo "Analysis complete"
+      - cat analysis_result.json
+      
+  post_build:
+    commands:
+      - echo "Uploading results to S3..."
+      - aws s3 cp analysis_result.json s3://$ANALYSIS_BUCKET/analyses/$APP_ID/latest.json
+      - echo "Results uploaded"
+
+artifacts:
+  files:
+    - analysis_result.json
+
+cache:
+  paths:
+    - '/root/.cache/pip/**/*'

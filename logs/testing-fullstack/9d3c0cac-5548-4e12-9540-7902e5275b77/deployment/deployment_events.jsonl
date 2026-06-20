@@ -1,0 +1,16 @@
+{"ts": "2026-06-02T00:57:59.499616", "deployment_id": "1508810a-43a1-4c0d-81e8-cecec02e4aad", "stage": "security_agent", "level": "info", "message": "Running security validation..."}
+{"ts": "2026-06-02T00:58:01.680577", "deployment_id": "1508810a-43a1-4c0d-81e8-cecec02e4aad", "stage": "deployment_planner", "level": "info", "message": "Agent 1/7: Analyzing requirements and planning resources..."}
+{"ts": "2026-06-02T00:58:03.151124", "deployment_id": "1508810a-43a1-4c0d-81e8-cecec02e4aad", "stage": "deployment_planner", "level": "info", "message": "Planning complete: 4 resources, ~72s estimated"}
+{"ts": "2026-06-02T00:58:04.528200", "deployment_id": "1508810a-43a1-4c0d-81e8-cecec02e4aad", "stage": "security_agent", "level": "info", "message": "Agent 2/7: Validating security policies..."}
+{"ts": "2026-06-02T00:58:05.865171", "deployment_id": "1508810a-43a1-4c0d-81e8-cecec02e4aad", "stage": "security_agent", "level": "info", "message": "Security validated: score 100/100, 0 warnings"}
+{"ts": "2026-06-02T00:58:07.198981", "deployment_id": "1508810a-43a1-4c0d-81e8-cecec02e4aad", "stage": "cost_optimizer", "level": "info", "message": "Agent 3/7: Estimating costs and finding savings..."}
+{"ts": "2026-06-02T00:58:08.562261", "deployment_id": "1508810a-43a1-4c0d-81e8-cecec02e4aad", "stage": "cost_optimizer", "level": "info", "message": "Cost estimate: $45.67/month"}
+{"ts": "2026-06-02T00:58:09.981190", "deployment_id": "1508810a-43a1-4c0d-81e8-cecec02e4aad", "stage": "approval_gate", "level": "info", "message": "Auto-approved: $45.67/mo within $50.00 threshold"}
+{"ts": "2026-06-02T00:58:11.332031", "deployment_id": "1508810a-43a1-4c0d-81e8-cecec02e4aad", "stage": "build_agent", "level": "info", "message": "Cloning source repository for build validation..."}
+{"ts": "2026-06-02T00:58:13.350710", "deployment_id": "1508810a-43a1-4c0d-81e8-cecec02e4aad", "stage": "build_agent", "level": "info", "message": "Cloning Icecubesaad/testing-fullstack..."}
+{"ts": "2026-06-02T00:58:21.155654", "deployment_id": "1508810a-43a1-4c0d-81e8-cecec02e4aad", "stage": "build_agent", "level": "info", "message": "Validating build plan before provisioning infrastructure..."}
+{"ts": "2026-06-02T00:58:25.663103", "deployment_id": "1508810a-43a1-4c0d-81e8-cecec02e4aad", "stage": "build_agent", "level": "info", "message": "AI is determining the optimal build configuration..."}
+{"ts": "2026-06-02T00:59:21.674537", "deployment_id": "1508810a-43a1-4c0d-81e8-cecec02e4aad", "stage": "build_agent", "level": "info", "message": "AI Dockerfile loop pass 1/4..."}
+{"ts": "2026-06-02T01:00:02.631032", "deployment_id": "1508810a-43a1-4c0d-81e8-cecec02e4aad", "stage": "build_agent", "level": "info", "message": "AI Dockerfile loop pass 2/4..."}
+{"ts": "2026-06-02T01:00:54.657356", "deployment_id": "1508810a-43a1-4c0d-81e8-cecec02e4aad", "stage": "build_agent", "level": "info", "message": "AI Dockerfile loop pass 3/4..."}
+{"ts": "2026-06-02T01:04:44.158977", "deployment_id": "1508810a-43a1-4c0d-81e8-cecec02e4aad", "stage": "infrastructure_agent", "level": "info", "message": "Agent 5/7: Provisioning AWS infrastructure..."}

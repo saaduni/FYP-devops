@@ -1,0 +1,117 @@
+{
+  "deployment_id": "a08240e1-4057-4703-901c-c2f9e916dedc",
+  "app_id": "38d23911-26ae-49c9-af78-2ed4af51c283",
+  "user_id": "Uzcl6CKKvSeRUqQBJLoazvgY2dJ2",
+  "aws_account_id": "025277631523",
+  "deployment_type": "ecs_app",
+  "status": "pending_approval",
+  "version": 0,
+  "trigger": "agent",
+  "url": null,
+  "selected_component": "",
+  "created_at": "2026-04-23T09:53:56.959967",
+  "config": {
+    "type": "ecs_app",
+    "env_vars": {
+      "DATABASE_URL": "mongodb+srv://saadqad418:saadqad418@cluster0.kaidwp4.mongodb.net/",
+      "SECRET": "saadTwitterBackend",
+      "CLOUD_NAME": "dbioagvii",
+      "CLOUDINARY_KEY": "287471222848439",
+      "CLOUDINARY_SECRET": "-Gs7SirqKGHFOn5yP55PpA8yXkP",
+      "APP_KEY": "base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "APP_ENV": "production",
+      "DB_CONNECTION": "sqlite"
+    },
+    "analysis": {
+      "framework": null,
+      "language": null,
+      "appType": "unknown",
+      "isMonorepo": false,
+      "monorepoStructure": null,
+      "hasBackend": false,
+      "hasFrontend": false,
+      "frontendFramework": null,
+      "backendFramework": null,
+      "recommendedDeploymentType": "ecs_app",
+      "envVariables": [],
+      "database": null,
+      "buildCommand": null,
+      "startCommand": null,
+      "port": null,
+      "externalDatabase": {
+        "detected": false,
+        "provider": null,
+        "needsRDS": false
+      }
+    },
+    "repo_env": {},
+    "scanned_env_vars": {},
+    "env_resolution_report": {}
+  },
+  "approval_status": "pending_approval",
+  "approval_reason": "Cost $59.53/mo exceeds threshold $50.00",
+  "cost_estimate": {
+    "estimate": {
+      "ecs_ecs-38d23911": 33.43,
+      "elb_alb-38d23911": 22.5,
+      "ecr_ecr-38d23911": 0.1,
+      "iam_iam_role-38d23911": 0.0,
+      "cloudwatch": 3.5
+    },
+    "recommendations": [],
+    "total_cost": 59.53,
+    "potential_savings": 0
+  },
+  "agent_results": {
+    "deployment_plan": {
+      "resource_order": [
+        "iam_role-38d23911",
+        "ecr-38d23911",
+        "ecs-38d23911",
+        "alb-38d23911"
+      ],
+      "dependencies": {
+        "iam_role-38d23911": [],
+        "ecr-38d23911": [
+          "iam_role-38d23911"
+        ],
+        "ecs-38d23911": [
+          "ecr-38d23911"
+        ],
+        "alb-38d23911": [
+          "ecs-38d23911"
+        ]
+      },
+      "estimated_duration": 187,
+      "app_type": "docker",
+      "target_services": [
+        "ecs",
+        "alb",
+        "ecr",
+        "iam_role"
+      ],
+      "total_resources": 4,
+      "reasoning": "Rule-based deterministic planning"
+    },
+    "security_validation": {
+      "passed": true,
+      "violations": [],
+      "warnings": [],
+      "validated_at": "timestamp",
+      "security_score": 100,
+      "reasoning": "Rule-based deterministic validation"
+    },
+    "cost_estimate": {
+      "estimate": {
+        "ecs_ecs-38d23911": 33.43,
+        "elb_alb-38d23911": 22.5,
+        "ecr_ecr-38d23911": 0.1,
+        "iam_iam_role-38d23911": 0.0,
+        "cloudwatch": 3.5
+      },
+      "recommendations": [],
+      "total_cost": 59.53,
+      "potential_savings": 0
+    }
+  }
+}

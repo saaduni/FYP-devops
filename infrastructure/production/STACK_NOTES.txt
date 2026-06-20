@@ -1,0 +1,32 @@
+Production Stack Notes
+
+This Terraform stack provisions the production-only infrastructure features
+requested for the platform:
+
+- VPC networking with public, private-app, and private-data subnets
+- Internet gateway and optional NAT gateway topology
+- Optional VPC Flow Logs to CloudWatch
+- Internet-facing Application Load Balancer with target group and health check
+- Optional CloudFront distribution in front of the ALB
+
+What this stack intentionally does not create:
+
+- ECS services, EC2 autoscaling groups, or Lambda origins
+- Route53 DNS records
+- ACM certificates
+- WAF policies themselves
+
+Those application-specific resources should attach to the outputs from this
+stack, especially:
+
+- private_app_subnet_ids
+- private_data_subnet_ids
+- app_security_group_id
+- target_group_arn
+
+Suggested workflow:
+
+1. Copy terraform.tfvars.example to terraform.tfvars and set real values.
+2. Run terraform init inside infrastructure/production.
+3. Run terraform plan.
+4. Attach the compute layer to the exported ALB target group.

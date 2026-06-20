@@ -1,0 +1,55 @@
+{
+    "aiSummary": "This is a simple Next.js application designed to test environment variables. It uses Next.js 14 with TypeScript and outputs a standalone server build. Deploy on AWS ECS Fargate as a containerized Node.js application.",
+    "appType": "frontend_only",
+    "isDeployable": true,
+    "nonDeployableReason": null,
+    "requiresUserChoice": false,
+    "framework": "Next.js",
+    "language": "TypeScript",
+    "detectedTechStack": "Next.js 14 (standalone) + TypeScript",
+    "hasFrontend": true,
+    "hasBackend": false,
+    "frontendFramework": "Next.js",
+    "backendFramework": null,
+    "database": null,
+    "isMonorepo": false,
+    "monorepoStructure": null,
+    "hasDockerfile": false,
+    "buildCommand": "npm run build",
+    "startCommand": "npm start",
+    "installCommand": "npm install",
+    "packageManager": "npm",
+    "ports": [3000],
+    "envVariables": ["APP_NAME", "APP_VERSION", "ENABLE_ANALYTICS", "PORT"],
+    "staticFiles": false,
+    "apiRoutes": false,
+    "recommendedDeploymentType": "ecs_app",
+    "buildspec": "version: 0.2\nphases:\n  install:\n    runtime-versions:\n      nodejs: 18\n    commands:\n      - echo \"Installing all dependencies including devDependencies...\"\n      - npm install --include=dev\n  build:\n    commands:\n      - echo \"Building Next.js application...\"\n      - npm run build\n  post_build:\n    commands:\n      - echo \"Build completed\"\nartifacts:\n  files:\n    - '**/*'\n  base-directory: '.'\ncache:\n  paths:\n    - 'node_modules/**/*'\n",
+    "deployableComponents": [
+        {
+            "id": "env-test-app",
+            "name": "env-test-app",
+            "type": "frontend",
+            "framework": "Next.js",
+            "path": "/",
+            "buildCommand": "npm run build",
+            "startCommand": "npm start",
+            "port": 3000,
+            "database": null,
+            "hasApiRoutes": false,
+            "hasDynamicRoutes": false,
+            "recommendedDeploymentType": "ecs_app"
+        }
+    ],
+    "aiRecommendations": [
+        "Deploy Next.js app on AWS ECS Fargate (ARM64, 0.5 vCPU, 1GB RAM) for $15-25/month with auto-scaling and CloudFront CDN.",
+        "Store environment variables (APP_NAME, APP_VERSION, ENABLE_ANALYTICS) in AWS Secrets Manager or Parameter Store.",
+        "Use AWS CodePipeline for CI/CD with this CodeBuild spec."
+    ],
+    "securityNotes": [
+        "Secrets like APP_VERSION and ENABLE_ANALYTICS are exposed client-side via next.config.js env — consider using NEXT_PUBLIC_ prefix for client-side env vars.",
+        "Ensure no sensitive data is hardcoded in the application."
+    ],
+    "estimatedComplexity": "simple",
+    "codeAnalysisVersion": "3.0"
+}

@@ -1,0 +1,55 @@
+# IDE / editor
+.kiro
+.vscode
+
+# Build outputs
+.next
+node_modules
+dist
+build
+
+# Internal docs (not part of submission)
+*.pdf
+*.docx
+BACKEND_DEVELOPMENT_PROMPT.md
+FRONTEND_DEVELOPMENT_PROMPT.md
+RECOMMENDED_MCP_SERVERS.md
+backend/README.md
+
+# Secrets — NEVER commit
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+backend/backend/core/database/service_account.json
+backend/api/core/database/service_account.json
+service_account.json
+
+# Test / coverage artefacts
+.coverage
+.coverage.*
+.benchmarks
+.hypothesis
+.pytest_cache
+htmlcov
+
+# Scripts (project root only — won't shadow infrastructure/*.tf etc.)
+/*.bat
+/*.ps1
+/*.sh
+.postman.json
+
+# Test-only repos and scratch
+# repo-for-testing
+docs
+generated-diagrams
+-p
+test.txt
+
+# Internal archives (preserved locally but not part of submission)
+_archive/
+
+# Temporary credentials
+temp_creds.json
+

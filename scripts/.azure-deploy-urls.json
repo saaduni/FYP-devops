@@ -1,0 +1,5 @@
+{
+    "WsUrl":  "wss://devopsai1074-backend.blackpebble-a70c0d34.eastus.azurecontainerapps.io",
+    "BackendFqdn":  "devopsai1074-backend.blackpebble-a70c0d34.eastus.azurecontainerapps.io",
+    "ApiUrl":  "https://devopsai1074-backend.blackpebble-a70c0d34.eastus.azurecontainerapps.io/api"
+}

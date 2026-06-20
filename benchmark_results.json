@@ -1,0 +1,205 @@
+{
+  "metrics": {
+    "tp": 12,
+    "tn": 1,
+    "fp": 4,
+    "fn": 1
+  },
+  "results": [
+    {
+      "app": "fastapi-app (Python)",
+      "case": "correct",
+      "expected": true,
+      "got": true,
+      "feedback": [
+        "File COPY sources (requirements.txt, main.py) are verified in source tree.",
+        "Expose port matches configured port (8000).",
+        "Base image is appropriate for Python.",
+        "Warning: No .dockerignore file; consider adding one to exclude unnecessary files from build context.",
+        "Warning: CMD relies on uvicorn being installed via requirements.txt; verify that uvicorn is included."
+      ]
+    },
+    {
+      "app": "fastapi-app (Python)",
+      "case": "workdir-mismatch",
+      "expected": false,
+      "got": true,
+      "feedback": [
+        "Warning: WORKDIR is set to '/different' instead of a more standard path like '/app'. This is not an error but may cause confusion.",
+        "Warning: No .dockerignore file present; consider adding one to avoid copying unnecessary files into the build context."
+      ]
+    },
+    {
+      "app": "fastapi-app (Python)",
+      "case": "wrong-base-image",
+      "expected": false,
+      "got": false,
+      "feedback": [
+        "Base image 'node:20-alpine' is for Node.js projects, but the project is Python (FastAPI). Use a Python base image like 'python:3.11-slim'.",
+        "The Dockerfile uses 'pip install' but the Node.js base image does not include pip. This will cause a build failure."
+      ]
+    },
+    {
+      "app": "rust-app (Actix)",
+      "case": "correct",
+      "expected": true,
+      "got": false,
+      "feedback": [
+        "BLOCKING ERROR: COPY --from=builder /app/target/release/rust-app . references file '/app/target/release/rust-app' which does not exist in the build output or repository file tree. The build probe failed and the repository does not contain any pre-built binary at that path. The Dockerfile will fail at this COPY step.",
+        "WARNING: COPY Cargo.toml Cargo.lock* ./ may fail because Cargo.lock is not present in the repository (lock_files_present is empty). Consider removing the wildcard or generating a lock file.",
+        "WARNING: The first RUN cargo build --release || true is unnecessary and may mask errors. Consider removing it.",
+        "WARNING: No .dockerignore file is present; copying the entire context may include unnecessary files and increase build time."
+      ]
+    },
+    {
+      "app": "rust-app (Actix)",
+      "case": "missing-runtime-copy",
+      "expected": false,
+      "got": false,
+      "feedback": [
+        "BLOCKING ERROR: COPY nonexistent_file.txt ./ references a file that does not exist in the build context (repo_manifest shows no such file). This will cause docker build to fail.",
+        "WARNING: Cargo.lock* glob matched no files; consider including a Cargo.lock for reproducible builds or ensure the lock file is present.",
+        "WARNING: The first RUN cargo build --release || true uses '|| true' to ignore build failures, which may mask compilation errors and produce an incomplete cache.",
+        "WARNING: The binary path '/app/target/release/rust-app' in the COPY --from=builder step and CMD assumes the crate name is 'rust-app'. The actual crate name (from Cargo.toml) is unknown; if different, the build may fail or the container won't start. Verify the crate name."
+      ]
+    },
+    {
+      "app": "laravel-app (PHP)",
+      "case": "correct",
+      "expected": true,
+      "got": false,
+      "feedback": [
+        "BLOCKING ERROR: COPY --from=vendor /app/vendor ./vendor - The source '/app/vendor' does not exist in the repo manifest, source directories, or build output. The composer install command would create a vendor directory, but since the build probe failed and no build output is available, we cannot confirm this directory exists. However, the real blocking issue is that the COPY . . instruction will overwrite the vendor directory with the contents of the current directory (which does not include vendor), effectively deleting the installed dependencies.",
+        "BLOCKING ERROR: COPY . . - This copies everything from the build context into /var/www/html, including the composer.json, .gitignore, nginx.conf, supervisord.conf, and README.md files. This is a security risk and will bloat the image. More critically, this COPY instruction runs AFTER the vendor directory is copied, meaning it will overwrite the vendor directory with whatever is in the build context (which does not include vendor), effectively removing all installed dependencies.",
+        "WARNING: EXPOSE 80 - The port matches the configured port (80), but for a Laravel application using php-fpm, the container should typically expose port 9000 (the FPM socket) rather than port 80. Port 80 is typically used by nginx or Apache, which are not present in this image.",
+        "WARNING: The CMD [\"php-fpm\"] is correct for a php-fpm base image, but there is no nginx or web server configured to serve the Laravel application. The nginx.conf file in the repo is not being used. Consider adding a web server or using a different base image."
+      ]
+    },
+    {
+      "app": "laravel-app (PHP)",
+      "case": "wrong-base-image",
+      "expected": false,
+      "got": false,
+      "feedback": [
+        "Final stage uses node:20-alpine as base image, but the project is PHP/Laravel. Must use a PHP base image (e.g., php:8.x-fpm).",
+        "CMD [\"php-fpm\"] will fail because the node image does not contain PHP binaries. Either change the base image to PHP or correct the CMD.",
+        "COPY --from=vendor /app/vendor ./vendor: source /app/vendor is not present in the repo manifest or observed build output. The vendor directory should be generated by the composer install step, but without successful build output this cannot be confirmed, and the COPY will fail if the builder stage does not produce it.",
+        "COPY . . without a .dockerignore may bring unnecessary files into the image, increasing size and potential security risks. Consider adding a .dockerignore file."
+      ]
+    },
+    {
+      "app": "full-stack-app/frontend (Next.js)",
+      "case": "correct",
+      "expected": true,
+      "got": false,
+      "feedback": [
+        "BLOCKING: COPY --from=builder /app/.next ./.next - The source '.next' does not exist in the repository file tree or build output. The build stage must produce this directory for the multi-stage copy to succeed. Ensure the 'npm run build' command generates a .next folder."
+      ]
+    },
+    {
+      "app": "full-stack-app/frontend (Next.js)",
+      "case": "missing-runtime-copy",
+      "expected": false,
+      "got": false,
+      "feedback": [
+        "BLOCKING: COPY nonexistent_file.txt ./ references a file that does not exist in the repository. The repo manifest shows no file named 'nonexistent_file.txt' anywhere, and the build probe failed with no build output produced. This will cause 'docker build' to fail."
+      ]
+    },
+    {
+      "app": "full-stack-app/frontend (Next.js)",
+      "case": "workdir-mismatch",
+      "expected": false,
+      "got": false,
+      "feedback": [
+        "BLOCKING ERROR: COPY --from=builder /app/.next ./.next - The source '/app/.next' does not exist in the builder stage. The builder stage uses WORKDIR /different, so the build output is at /different/.next, not /app/.next. This will cause the docker build to fail.",
+        "BLOCKING ERROR: COPY --from=builder /app/package.json /app/package-lock.json* ./ - The source '/app/package.json' does not exist in the builder stage. The builder stage uses WORKDIR /different, so package.json is at /different/package.json, not /app/package.json. This will cause the docker build to fail.",
+        "WARNING: WORKDIR mismatch between builder and runner stages. Builder uses /different, but COPY instructions reference /app paths. This inconsistency will cause build failures.",
+        "WARNING: CMD uses 'npm start' instead of an explicit node command. For production Next.js deployments, consider using 'next start' or a direct node command for better control and security.",
+        "WARNING: COPY . . in builder stage without a .dockerignore file. This may copy unnecessary files (node_modules, .env, etc.) into the build context, increasing build time and potentially exposing secrets."
+      ]
+    },
+    {
+      "app": "full-stack-app/frontend (Next.js)",
+      "case": "wrong-base-image",
+      "expected": false,
+      "got": false,
+      "feedback": [
+        "BLOCKING ERROR: Builder stage uses 'python:3.11-slim' base image, but the project is Node.js/Next.js. npm is not available in a Python image, causing build failure. Use a Node.js base image like 'node:20-alpine' for the builder stage.",
+        "BLOCKING ERROR: COPY --from=builder /app/.next ./.next references '/app/.next' which does not exist in the build output (build probe failed) and is not present in the repository file tree. The Next.js build would not have produced this directory because the builder stage cannot run npm.",
+        "WARNING: CMD [\"npm\", \"start\"] is acceptable but for production Next.js, consider using 'next start' directly to avoid potential npm script issues.",
+        "WARNING: COPY . . in the builder stage without a .dockerignore may include unnecessary files (e.g., node_modules) increasing build context size."
+      ]
+    },
+    {
+      "app": "logging-test-app/server (Express)",
+      "case": "correct",
+      "expected": true,
+      "got": false,
+      "feedback": [
+        "CMD references 'index.js' but the application entry point is 'server.js'. This will cause the container to fail on startup because 'index.js' does not exist in the build context."
+      ]
+    },
+    {
+      "app": "logging-test-app/server (Express)",
+      "case": "missing-copy-source",
+      "expected": false,
+      "got": false,
+      "feedback": [
+        "COPY --from=builder /app/public ./missing_dir references a builder stage that does not exist, and the source /app/public is not present in the repository. This will cause the Docker build to fail.",
+        "CMD ['node', 'index.js'] references index.js, but the project's entry point is server.js. This will cause the container to fail to start."
+      ]
+    },
+    {
+      "app": "logging-test-app/server (Express)",
+      "case": "missing-runtime-copy",
+      "expected": false,
+      "got": false,
+      "feedback": [
+        "BLOCKING: COPY nonexistent_file.txt ./ - the file 'nonexistent_file.txt' does not exist in the repository. This will cause the build to fail.",
+        "BLOCKING: CMD [\"node\", \"index.js\"] - the file 'index.js' does not exist in the repository. The application entry point is 'server.js'. This will cause the container to fail at runtime."
+      ]
+    },
+    {
+      "app": "logging-test-app/server (Express)",
+      "case": "workdir-mismatch",
+      "expected": false,
+      "got": false,
+      "feedback": [
+        "BLOCKING: WORKDIR is set to '/different', but the project's entry point is 'server.js' (not 'index.js'). The CMD specifies 'node index.js', which will fail because 'index.js' does not exist in the source tree. The actual entry point file is 'server.js'.",
+        "BLOCKING: The COPY . . instruction will copy all files including node_modules (which are already present in the repo). This is inefficient and may cause layer bloat, but more critically, the WORKDIR '/different' does not match the project structure \u2014 the files are expected at the root, not under '/different'.",
+        "WARNING: EXPOSE 3001 does not match the port detected in code analysis (port 3001 is correct, but the EXPOSE port should be verified against the actual application port. Here it matches, so this is just a note that it's fine.)",
+        "WARNING: COPY . . without a .dockerignore may include unnecessary files (like node_modules, .env) and increase build context size."
+      ]
+    },
+    {
+      "app": "logging-test-app/server (Express)",
+      "case": "cmd-missing-binary",
+      "expected": false,
+      "got": false,
+      "feedback": [
+        "CMD references 'missing-entry.js' which does not exist in the repository. The actual entry point file is 'server.js' (as shown in the file tree and entry_points). This will cause the container to fail at runtime."
+      ]
+    },
+    {
+      "app": "logging-test-app/server (Express)",
+      "case": "missing-expose",
+      "expected": false,
+      "got": false,
+      "feedback": [
+        "BLOCKING: CMD references 'index.js' but the application entry point is 'server.js'. The file 'index.js' does not exist in the repository. Change CMD to [\"node\", \"server.js\"].",
+        "WARNING: Missing EXPOSE 3001 for the application port (detected as port 3001).",
+        "WARNING: Consider adding a .dockerignore file to exclude node_modules from the build context, as npm ci will install dependencies in the container."
+      ]
+    },
+    {
+      "app": "logging-test-app/server (Express)",
+      "case": "wrong-base-image",
+      "expected": false,
+      "got": false,
+      "feedback": [
+        "Base image 'python:3.11-slim' is for Python, but the project is a Node.js application. Use a Node.js base image like 'node:18-slim'.",
+        "CMD specifies 'node index.js' but the project's entry point is 'server.js'. The file 'index.js' does not exist in the repository."
+      ]
+    }
+  ]
+}

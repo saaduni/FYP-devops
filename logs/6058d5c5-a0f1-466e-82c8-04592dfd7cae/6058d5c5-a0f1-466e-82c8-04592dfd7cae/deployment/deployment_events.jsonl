@@ -1,0 +1,3 @@
+{"ts": "2026-05-26T19:05:56.660295", "deployment_id": "14f67527-8cc0-4f9b-9250-1e98f73eb7c8", "stage": "deployment_planner", "level": "info", "message": "Initializing deployment pipeline..."}
+{"ts": "2026-05-26T19:05:58.873702", "deployment_id": "14f67527-8cc0-4f9b-9250-1e98f73eb7c8", "stage": "security_agent", "level": "info", "message": "Validating AWS permissions..."}
+{"ts": "2026-05-26T19:06:05.942945", "deployment_id": "14f67527-8cc0-4f9b-9250-1e98f73eb7c8", "stage": "deployment_planner", "level": "error", "message": "Deployment failed: Failed to assume role in account 686458136386: User: arn:aws:iam::412628362818:user/Fahad is not authorized to perform: sts:AssumeRole on resource: ar. No previous version to rollback to."}

@@ -1,0 +1,9 @@
+{
+  "BudgetName": "DevOpsAI-Free-Tier-Alert",
+  "BudgetLimit": {
+    "Amount": "5",
+    "Unit": "USD"
+  },
+  "TimeUnit": "MONTHLY",
+  "BudgetType": "COST"
+}

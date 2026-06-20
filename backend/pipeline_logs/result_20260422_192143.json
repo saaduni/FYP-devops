@@ -1,0 +1,50 @@
+{
+  "status": "dry_run",
+  "mode": "single_app",
+  "is_fullstack_coupled": false,
+  "components": [
+    {
+      "id": "root",
+      "path": ".",
+      "type": "fullstack",
+      "framework": "",
+      "confidence": "low",
+      "hasApi": false,
+      "hasDatabase": false,
+      "buildCommand": null,
+      "startCommand": null,
+      "port": null
+    }
+  ],
+  "deployment_type": "ecs_app",
+  "phases": [
+    {
+      "agent": "infrastructure_agent",
+      "description": "Provision ECS cluster + ALB + ECR + IAM roles + SG"
+    },
+    {
+      "agent": "build_agent",
+      "description": "Generate Dockerfile, build Docker image, push to ECR"
+    },
+    {
+      "agent": "build_agent",
+      "description": "Register ECS task definition with env vars, update service"
+    },
+    {
+      "agent": "monitoring_agent",
+      "description": "Setup CloudWatch alarms + dashboard"
+    }
+  ],
+  "env_resolution": {
+    "backend_env_count": 7,
+    "frontend_env_count": 2,
+    "scanned_vars": [
+      "SECRET",
+      "CLOUD_NAME",
+      "SERVER_URL",
+      "CLOUDINARY_KEY",
+      "DATABASE_URL",
+      "CLOUDINARY_SECRET"
+    ]
+  }
+}

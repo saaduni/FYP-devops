@@ -1,0 +1,31 @@
+{
+  "deployment_id": "5a8235dc-c895-4d9b-bfba-8b880ff6ad1f",
+  "deployment_mode": "fullstack_bundle",
+  "status": "failed",
+  "component_runs": [
+    {
+      "componentId": "client",
+      "path": "client",
+      "type": "frontend",
+      "status": "pending",
+      "url": null,
+      "logsRef": null,
+      "startedAt": null,
+      "completedAt": null,
+      "errorDetails": null
+    },
+    {
+      "componentId": "server",
+      "path": "server",
+      "type": "backend",
+      "status": "failed",
+      "url": null,
+      "logsRef": null,
+      "startedAt": "2026-04-22T20:23:15.461378",
+      "completedAt": "2026-04-22T20:23:25.590637",
+      "errorDetails": "Application 5fca4dd4-5d54-48b4-a129-8d61e349d6aa-server not found"
+    }
+  ],
+  "backend_url": null,
+  "frontend_url": null
+}

@@ -1,0 +1,191 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "devops-ai-agent"
+version = "0.1.0"
+description = "DevOps AI Agent - Intelligent deployment automation platform using natural language"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.12"
+authors = [
+    {name = "DevOps AI Team"}
+]
+keywords = ["devops", "ai", "aws", "deployment", "automation", "langchain", "crewai"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Build Tools",
+    "Topic :: System :: Systems Administration",
+]
+
+dependencies = [
+    # Web Framework
+    "fastapi>=0.109.0",
+    "uvicorn[standard]>=0.27.0",
+    "gunicorn>=21.2.0",
+    
+    # LLM and AI
+    "langchain>=0.1.0",
+    "langchain-anthropic>=0.1.0",
+    "langchain-core>=0.1.0",
+    "anthropic>=0.18.0",
+    
+    # Multi-Agent Orchestration
+    "langgraph>=0.2.0",
+    "crewai>=0.22.0",
+    
+    # AWS SDK
+    "boto3>=1.34.0",
+    "botocore>=1.34.0",
+    
+    # Firebase
+    "firebase-admin>=6.5.0",
+    "google-cloud-firestore>=2.14.0",
+    
+    # Authentication and Security
+    "python-jose[cryptography]>=3.3.0",
+    "passlib[bcrypt]>=1.7.4",
+    "python-multipart>=0.0.7",
+    "pyotp>=2.9.0",
+    
+    # Validation and Serialization
+    "pydantic>=2.6.0",
+    "pydantic-settings>=2.2.0",
+    "email-validator>=2.1.0",
+    
+    # HTTP and WebSocket
+    "websockets>=12.0",
+    "httpx>=0.27.0",
+    "requests>=2.31.0",
+    
+    # Background Tasks
+    "celery>=5.3.6",
+    "redis>=5.0.1",
+    
+    # Template Generation
+    "pyyaml>=6.0.1",
+    "jinja2>=3.1.3",
+    
+    # Monitoring and Logging
+    "prometheus-client>=0.20.0",
+    "structlog>=24.1.0",
+    "rich>=13.7.0",
+    
+    # Date and time utilities
+    "python-dateutil>=2.8.2",
+    
+    # Configuration
+    "python-dotenv>=1.0.0",
+    "click>=8.1.7",
+    "typer>=0.9.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.23.0",
+    "pytest-cov>=4.1.0",
+    "pytest-mock>=3.12.0",
+    "hypothesis>=6.98.0",
+    "black>=24.0.0",
+    "isort>=5.13.2",
+    "flake8>=7.0.0",
+    "mypy>=1.8.0",
+    "pre-commit>=3.6.0",
+]
+
+test = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.23.0",
+    "pytest-cov>=4.1.0",
+    "pytest-mock>=3.12.0",
+    "hypothesis>=6.98.0",
+    "moto>=5.0.0",
+    "localstack>=3.0.0",
+    "firebase-admin>=6.5.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/devops-ai-agent"
+Documentation = "https://github.com/devops-ai-agent/docs"
+Repository = "https://github.com/devops-ai-agent"
+
+[project.scripts]
+devops-ai = "devops_ai_agent.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["devops_ai_agent*"]
+
+[tool.setuptools.package-data]
+"*" = ["*.yaml", "*.yml", "*.json", "*.jinja2"]
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+addopts = "-ra -q --cov=devops_ai_agent --cov-report=term-missing"
+testpaths = ["tests"]
+asyncio_mode = "auto"
+filterwarnings = [
+    "ignore::DeprecationWarning",
+]
+
+[tool.black]
+line-length = 100
+target-version = ['py312']
+include = '\.pyi?$'
+exclude = '''
+/(
+    \.eggs
+  | \.git
+  | \.hg
+  | \.mypy_cache
+  | \.tox
+  | \.venv
+  | _build
+  | buck-out
+  | build
+  | dist
+)/
+'''
+
+[tool.isort]
+profile = "black"
+line_length = 100
+known_first_party = ["devops_ai_agent"]
+skip = [".venv", "venv", ".git"]
+
+[tool.mypy]
+python_version = "3.12"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+disallow_incomplete_defs = true
+check_untyped_defs = true
+ignore_missing_imports = true
+exclude = [
+    "venv",
+    ".venv",
+    "tests",
+]
+
+[tool.coverage.run]
+source = ["devops_ai_agent"]
+branch = true
+omit = [
+    "*/tests/*",
+    "*/__pycache__/*",
+]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "def __repr__",
+    "raise AssertionError",
+    "raise NotImplementedError",
+    "if __name__ == .__main__.:",
+]

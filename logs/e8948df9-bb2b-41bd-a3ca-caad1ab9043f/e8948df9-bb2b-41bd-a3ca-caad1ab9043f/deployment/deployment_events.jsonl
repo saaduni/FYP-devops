@@ -1,0 +1,7 @@
+{"ts": "2026-06-01T01:06:00.425711", "deployment_id": "99c54b78-efb1-4d78-aa3d-971b27026816", "stage": "deployment_planner", "level": "info", "message": "Initializing deployment pipeline..."}
+{"ts": "2026-06-01T01:06:02.861538", "deployment_id": "99c54b78-efb1-4d78-aa3d-971b27026816", "stage": "security_agent", "level": "info", "message": "Validating AWS permissions..."}
+{"ts": "2026-06-01T01:14:31.902913", "deployment_id": "99c54b78-efb1-4d78-aa3d-971b27026816", "stage": "deployment_planner", "level": "info", "message": "Initializing deployment pipeline..."}
+{"ts": "2026-06-01T01:14:34.620636", "deployment_id": "99c54b78-efb1-4d78-aa3d-971b27026816", "stage": "security_agent", "level": "info", "message": "Validating AWS permissions..."}
+{"ts": "2026-06-02T00:49:18.585154", "deployment_id": "99c54b78-efb1-4d78-aa3d-971b27026816", "stage": "deployment_planner", "level": "info", "message": "Initializing deployment pipeline..."}
+{"ts": "2026-06-02T00:49:22.029920", "deployment_id": "99c54b78-efb1-4d78-aa3d-971b27026816", "stage": "security_agent", "level": "info", "message": "Validating AWS permissions..."}
+{"ts": "2026-06-02T00:49:49.650663", "deployment_id": "99c54b78-efb1-4d78-aa3d-971b27026816", "stage": "deployment_planner", "level": "error", "message": "Deployment failed: Application e8948df9-bb2b-41bd-a3ca-caad1ab9043f not found. No previous version to rollback to."}

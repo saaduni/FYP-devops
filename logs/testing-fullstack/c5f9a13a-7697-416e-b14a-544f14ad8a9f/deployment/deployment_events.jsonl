@@ -1,0 +1,12 @@
+{"ts": "2026-06-02T01:21:54.420360", "deployment_id": "af6bba4a-51af-4386-8acf-4e21a471441f", "stage": "security_agent", "level": "info", "message": "Running security validation..."}
+{"ts": "2026-06-02T01:21:56.740426", "deployment_id": "af6bba4a-51af-4386-8acf-4e21a471441f", "stage": "deployment_planner", "level": "info", "message": "Agent 1/7: Analyzing requirements and planning resources..."}
+{"ts": "2026-06-02T01:21:58.088348", "deployment_id": "af6bba4a-51af-4386-8acf-4e21a471441f", "stage": "deployment_planner", "level": "info", "message": "Planning complete: 4 resources, ~72s estimated"}
+{"ts": "2026-06-02T01:21:59.419876", "deployment_id": "af6bba4a-51af-4386-8acf-4e21a471441f", "stage": "security_agent", "level": "info", "message": "Agent 2/7: Validating security policies..."}
+{"ts": "2026-06-02T01:22:00.812160", "deployment_id": "af6bba4a-51af-4386-8acf-4e21a471441f", "stage": "security_agent", "level": "info", "message": "Security validated: score 100/100, 0 warnings"}
+{"ts": "2026-06-02T01:22:02.163167", "deployment_id": "af6bba4a-51af-4386-8acf-4e21a471441f", "stage": "cost_optimizer", "level": "info", "message": "Agent 3/7: Estimating costs and finding savings..."}
+{"ts": "2026-06-02T01:22:03.529642", "deployment_id": "af6bba4a-51af-4386-8acf-4e21a471441f", "stage": "cost_optimizer", "level": "info", "message": "Cost estimate: $45.67/month"}
+{"ts": "2026-06-02T01:22:04.872992", "deployment_id": "af6bba4a-51af-4386-8acf-4e21a471441f", "stage": "approval_gate", "level": "info", "message": "Auto-approved: $45.67/mo within $50.00 threshold"}
+{"ts": "2026-06-02T01:22:06.231715", "deployment_id": "af6bba4a-51af-4386-8acf-4e21a471441f", "stage": "build_agent", "level": "info", "message": "Cloning source repository for build validation..."}
+{"ts": "2026-06-02T01:22:07.973011", "deployment_id": "af6bba4a-51af-4386-8acf-4e21a471441f", "stage": "build_agent", "level": "info", "message": "Cloning Icecubesaad/testing-fullstack..."}
+{"ts": "2026-06-02T01:22:16.278201", "deployment_id": "af6bba4a-51af-4386-8acf-4e21a471441f", "stage": "build_agent", "level": "info", "message": "Validating build plan before provisioning infrastructure..."}
+{"ts": "2026-06-02T01:22:19.028458", "deployment_id": "af6bba4a-51af-4386-8acf-4e21a471441f", "stage": "build_agent", "level": "info", "message": "AI is determining the optimal build configuration..."}

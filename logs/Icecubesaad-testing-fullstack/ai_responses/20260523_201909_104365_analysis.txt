@@ -1,0 +1,72 @@
+{
+  "aiSummary": "The repository is a fullstack application with a Next.js frontend and a FastAPI backend. Deploy the frontend and backend as separate ECS services, optionally fronted by CloudFront for the UI, and use a small RDS SQLite‑compatible instance if a relational DB is added.",
+  "appType": "fullstack",
+  "isDeployable": true,
+  "nonDeployableReason": null,
+  "requiresUserChoice": true,
+  "framework": "Next.js, FastAPI",
+  "language": "TypeScript, Python",
+  "detectedTechStack": "Next.js + FastAPI + SQLAlchemy (SQLite)",
+  "hasFrontend": true,
+  "hasBackend": true,
+  "frontendFramework": "Next.js",
+  "backendFramework": "FastAPI",
+  "database": null,
+  "isMonorepo": true,
+  "monorepoStructure": {
+    "frontend": "frontend/",
+    "backend": "backend/"
+  },
+  "hasDockerfile": false,
+  "buildCommand": "npm run build",
+  "startCommand": "npm start",
+  "installCommand": "npm install && pip install -r backend/requirements.txt",
+  "packageManager": "npm",
+  "ports": [3000, 8000],
+  "envVariables": ["NEXT_PUBLIC_API_URL", "OPENROUTER_API_KEY", "FRONTEND_URL", "BACKEND_URL", "CORS_ORIGINS"],
+  "staticFiles": false,
+  "apiRoutes": false,
+  "recommendedDeploymentType": "ecs_app",
+  "buildspec": "version: 0.2\nphases:\n  install:\n    runtime-versions:\n      nodejs: 20\n      python: 3.12\n    commands:\n      - echo \"Installing frontend dependencies...\"\n      - cd frontend\n      - npm ci --include=dev\n      - cd ..\n      - echo \"Installing backend dependencies...\"\n      - pip install -r backend/requirements.txt\n  build:\n    commands:\n      - echo \"Building Next.js frontend...\"\n      - cd frontend\n      - npm run build\n      - cd ..\n  post_build:\n    commands:\n      - echo \"Build completed\"\nartifacts:\n  files:\n    - '**/*'\n  base-directory: 'frontend/.next'\ncache:\n  paths:\n    - 'frontend/node_modules/**/*'\n    - 'backend/__pycache__/**/*'",
+  "deployableComponents": [
+    {
+      "id": "frontend-1",
+      "name": "Frontend",
+      "type": "frontend",
+      "framework": "Next.js",
+      "path": "frontend",
+      "buildCommand": "npm run build",
+      "startCommand": "npm start",
+      "port": 3000,
+      "database": null,
+      "hasApiRoutes": false,
+      "hasDynamicRoutes": false,
+      "recommendedDeploymentType": "ecs_app"
+    },
+    {
+      "id": "backend-1",
+      "name": "Backend",
+      "type": "backend",
+      "framework": "FastAPI",
+      "path": "backend",
+      "buildCommand": null,
+      "startCommand": "uvicorn main:app --host 0.0.0.0 --port 8000",
+      "port": 8000,
+      "database": null,
+      "hasApiRoutes": true,
+      "hasDynamicRoutes": false,
+      "recommendedDeploymentType": "ecs_app"
+    }
+  ],
+  "aiRecommendations": [
+    "Deploy the Next.js UI to AWS ECS Fargate behind an Application Load Balancer and add an AWS CloudFront distribution for global CDN caching ($5‑10/month).",
+    "Run the FastAPI service on AWS ECS Fargate (t3.micro equivalent) with 0.5 vCPU and 1 GB RAM for $12‑15/month.",
+    "If a relational database is needed, use AWS RDS SQLite‑compatible (or PostgreSQL) db.t3.micro for $15/month and store credentials in AWS Secrets Manager."
+  ],
+  "securityNotes": [
+    "Add the missing .env.example files and store real secrets in AWS Secrets Manager.",
+    "Configure AWS WAF on the ALB to protect the FastAPI endpoints from common web attacks."
+  ],
+  "estimatedComplexity": "moderate",
+  "codeAnalysisVersion": "3.0"
+}

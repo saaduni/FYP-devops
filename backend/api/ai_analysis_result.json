@@ -1,0 +1,94 @@
+{
+  "aiSummary": "This repository contains a full-stack application with a Next.js frontend and an Express.js backend. It appears to be a social media or Twitter-like application called 'CodeConnect' that handles user authentication, posts, and media uploads via Cloudinary.",
+  "appType": "fullstack",
+  "isDeployable": true,
+  "nonDeployableReason": null,
+  "requiresUserChoice": true,
+  "framework": "Next.js",
+  "language": "JavaScript/TypeScript",
+  "detectedTechStack": "Next.js + Express.js + MongoDB + Cloudinary",
+  "hasFrontend": true,
+  "hasBackend": true,
+  "frontendFramework": "Next.js",
+  "backendFramework": "Express.js",
+  "database": "MongoDB",
+  "isMonorepo": true,
+  "monorepoStructure": {
+    "frontend": "client/",
+    "backend": "server/"
+  },
+  "hasDockerfile": false,
+  "buildCommand": "next build",
+  "startCommand": "next start",
+  "installCommand": "npm install",
+  "packageManager": "npm",
+  "ports": [
+    3000,
+    8000
+  ],
+  "envVariables": [
+    "DATABASE_URL",
+    "JWT_SECRET",
+    "CLOUDINARY_URL"
+  ],
+  "staticFiles": true,
+  "apiRoutes": true,
+  "recommendedDeploymentType": "ecs_app",
+  "deployableComponents": [
+    {
+      "id": "frontend",
+      "name": "Next.js Frontend",
+      "type": "frontend",
+      "framework": "Next.js",
+      "path": "client/",
+      "buildCommand": "npm run build",
+      "startCommand": "npm start",
+      "port": 3000,
+      "database": "null"
+    },
+    {
+      "id": "backend",
+      "name": "Express API",
+      "type": "backend",
+      "framework": "Express.js",
+      "path": "server/",
+      "buildCommand": "null",
+      "startCommand": "node index.js",
+      "port": 8000,
+      "database": "MongoDB"
+    }
+  ],
+  "aiRecommendations": [
+    "Deploy frontend to Vercel for optimal Next.js performance and zero-config deployment.",
+    "Deploy backend to Railway or Render for easy Express.js hosting with MongoDB connectivity.",
+    "Use MongoDB Atlas for the database to avoid managing infrastructure.",
+    "Consider containerizing both services with Docker for consistent deployment environments."
+  ],
+  "securityNotes": [
+    "Ensure .env file in server/ is not committed to version control (add to .gitignore).",
+    "Implement proper CORS configuration for production environments.",
+    "Validate all user inputs using the validator library to prevent injection attacks.",
+    "Use HTTPS and secure cookies for authentication in production."
+  ],
+  "estimatedComplexity": "moderate",
+  "codeAnalysisVersion": "3.0",
+  "dependencies": {},
+  "devDependencies": {},
+  "dockerConfig": null,
+  "nodeVersion": null,
+  "pythonVersion": null,
+  "fileStructure": {
+    "rootDirs": [
+      "client",
+      "server"
+    ],
+    "rootFiles": [],
+    "hasPublicFolder": false,
+    "hasSrcFolder": false,
+    "hasApiFolder": false,
+    "hasTestFolder": false,
+    "hasClientFolder": true,
+    "hasServerFolder": true,
+    "configFiles": []
+  }
+}

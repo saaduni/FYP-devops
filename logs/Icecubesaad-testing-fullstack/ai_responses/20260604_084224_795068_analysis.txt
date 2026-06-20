@@ -1,0 +1,80 @@
+{
+    "aiSummary": "This is a fullstack chatbot application with a Next.js frontend and a FastAPI backend that integrates with OpenRouter for AI responses. Deploy the frontend on AWS ECS Fargate with CloudFront CDN, and the backend on ECS Fargate with an RDS PostgreSQL database for scalable and cost-effective hosting.",
+    "appType": "fullstack",
+    "isDeployable": true,
+    "nonDeployableReason": null,
+    "requiresUserChoice": true,
+    "framework": "Next.js, FastAPI",
+    "language": "Python, JavaScript/TypeScript",
+    "detectedTechStack": "Next.js + FastAPI + SQLAlchemy",
+    "hasFrontend": true,
+    "hasBackend": true,
+    "frontendFramework": "Next.js",
+    "backendFramework": "FastAPI",
+    "database": null,
+    "isMonorepo": true,
+    "monorepoStructure": {
+        "frontend": "frontend/",
+        "backend": "backend/"
+    },
+    "hasDockerfile": false,
+    "buildCommand": null,
+    "startCommand": null,
+    "installCommand": null,
+    "packageManager": null,
+    "ports": [3000, 8000],
+    "envVariables": [
+        "OPENROUTER_API_KEY",
+        "NEXT_PUBLIC_API_URL",
+        "FRONTEND_URL",
+        "BACKEND_URL",
+        "CORS_ORIGINS",
+        "DATABASE_URL"
+    ],
+    "staticFiles": false,
+    "apiRoutes": true,
+    "recommendedDeploymentType": "ecs_app",
+    "buildspec": "version: 0.2\nphases:\n  install:\n    runtime-versions:\n      nodejs: 18\n    commands:\n      - echo \"Installing all dependencies including devDependencies...\"\n      - cd frontend\n      - npm install --include=dev --legacy-peer-deps\n  build:\n    commands:\n      - echo \"Building Next.js application...\"\n      - npm run build\n  post_build:\n    commands:\n      - echo \"Build completed\"\n      - ls -la .next/\nartifacts:\n  files:\n    - '**/*'\n  base-directory: 'frontend'\ncache:\n  paths:\n    - 'frontend/node_modules/**/*'",
+    "deployableComponents": [
+        {
+            "id": "frontend",
+            "name": "Frontend (Next.js)",
+            "type": "frontend",
+            "framework": "Next.js",
+            "path": "frontend",
+            "buildCommand": "npm run build",
+            "startCommand": "npm start",
+            "port": 3000,
+            "database": null,
+            "hasApiRoutes": false,
+            "hasDynamicRoutes": false,
+            "recommendedDeploymentType": "ecs_app"
+        },
+        {
+            "id": "backend",
+            "name": "Backend (FastAPI)",
+            "type": "backend",
+            "framework": "FastAPI",
+            "path": "backend",
+            "buildCommand": null,
+            "startCommand": "uvicorn main:app --host 0.0.0.0 --port 8000",
+            "port": 8000,
+            "database": null,
+            "hasApiRoutes": true,
+            "hasDynamicRoutes": false,
+            "recommendedDeploymentType": "ecs_app"
+        }
+    ],
+    "aiRecommendations": [
+        "Deploy the Next.js frontend on AWS ECS Fargate (ARM64, 0.5 vCPU, 1GB RAM) with CloudFront CDN for caching static assets, costing about $20-30/month.",
+        "Run the FastAPI backend on AWS ECS Fargate (ARM64, 0.5 vCPU, 1GB RAM) with auto-scaling, costing $15-25/month, and integrate AWS RDS PostgreSQL (db.t3.micro) for persistent storage at $15/month.",
+        "Use AWS Secrets Manager to store the OPENROUTER_API_KEY and database credentials securely ($0.40/month per secret)."
+    ],
+    "securityNotes": [
+        "No .env.example found — ensure all secrets (OPENROUTER_API_KEY, DATABASE_URL) are managed via AWS Secrets Manager instead of hardcoded .env files.",
+        "CORS origins should be restricted in production to only the frontend's CloudFront domain.",
+        "Enable AWS WAF on CloudFront distribution to protect against common web exploits."
+    ],
+    "estimatedComplexity": "moderate",
+    "codeAnalysisVersion": "3.0"
+}

@@ -1,0 +1,190 @@
+{
+  "deployment_id": "a2258c7b-c36c-437a-b8cd-69f36e35d8f3",
+  "app_id": "38d23911-26ae-49c9-af78-2ed4af51c283",
+  "user_id": "Uzcl6CKKvSeRUqQBJLoazvgY2dJ2",
+  "aws_account_id": "025277631523",
+  "deployment_type": "ecs_app",
+  "status": "succeeded",
+  "version": 1,
+  "trigger": "agent",
+  "previous_version_id": null,
+  "resources": [
+    {
+      "type": "ecr",
+      "name": "opsynth-38d23911-26ae-49c9-af78-2ed4af51c283",
+      "uri": "025277631523.dkr.ecr.us-east-1.amazonaws.com/opsynth-38d23911-26ae-49c9-af78-2ed4af51c283",
+      "arn": "arn:aws:ecr:us-east-1:025277631523:repository/opsynth-38d23911-26ae-49c9-af78-2ed4af51c283",
+      "status": "created"
+    },
+    {
+      "type": "logs",
+      "name": "/ecs/opsynth-38d23911-26ae-49c9-af78-2ed4af51c283",
+      "arn": "arn:aws:logs:us-east-1:025277631523:log-group:/ecs/opsynth-38d23911-26ae-49c9-af78-2ed4af51c283",
+      "status": "created"
+    },
+    {
+      "type": "ecs_cluster",
+      "name": "opsynth-cluster-38d23911-26ae-49c9-af78-2ed4af51c283",
+      "arn": "arn:aws:ecs:us-east-1:025277631523:cluster/opsynth-cluster-38d23911-26ae-49c9-af78-2ed4af51c283",
+      "status": "exists"
+    },
+    {
+      "type": "iam_role",
+      "name": "opsynth-ecs-execution-0badcad780a1",
+      "arn": "arn:aws:iam::025277631523:role/opsynth-ecs-execution-0badcad780a1",
+      "status": "created"
+    },
+    {
+      "type": "iam_role",
+      "name": "opsynth-ecs-task-0badcad780a1",
+      "arn": "arn:aws:iam::025277631523:role/opsynth-ecs-task-0badcad780a1",
+      "status": "created"
+    },
+    {
+      "type": "security_group",
+      "name": "opsynth-ecs-sg-38d23911-26ae-49c9-af78-2ed4af51c283",
+      "id": "sg-0421dd188218bd883",
+      "status": "created"
+    },
+    {
+      "type": "alb",
+      "name": "opsynth-alb-0badcad780a1",
+      "arn": "arn:aws:elasticloadbalancing:us-east-1:025277631523:loadbalancer/app/opsynth-alb-0badcad780a1/2023784dc13c90ea",
+      "dns_name": "opsynth-alb-0badcad780a1-636265012.us-east-1.elb.amazonaws.com",
+      "status": "created"
+    },
+    {
+      "type": "target_group",
+      "name": "opsynth-tg-0badcad780a1",
+      "arn": "arn:aws:elasticloadbalancing:us-east-1:025277631523:targetgroup/opsynth-tg-0badcad780a1/85de7631c79f5602",
+      "status": "created"
+    },
+    {
+      "type": "task_definition",
+      "name": "opsynth-task-38d23911-26ae-49c9-af78-2ed4af51c283",
+      "arn": "arn:aws:ecs:us-east-1:025277631523:task-definition/opsynth-task-38d23911-26ae-49c9-af78-2ed4af51c283:1",
+      "status": "created"
+    },
+    {
+      "type": "ecs_service",
+      "name": "opsynth-service-38d23911-26ae-49c9-af78-2ed4af51c283",
+      "arn": "arn:aws:ecs:us-east-1:025277631523:service/opsynth-cluster-38d23911-26ae-49c9-af78-2ed4af51c283/opsynth-service-38d23911-26ae-49c9-af78-2ed4af51c283",
+      "status": "created"
+    }
+  ],
+  "url": "http://opsynth-alb-0badcad780a1-636265012.us-east-1.elb.amazonaws.com",
+  "selected_component": "",
+  "component_path": "",
+  "created_at": "2026-04-23T10:37:15.434764",
+  "config": {
+    "type": "ecs_app",
+    "env_vars": {
+      "DATABASE_URL": "mongodb+srv://saadqad418:saadqad418@cluster0.kaidwp4.mongodb.net/",
+      "SECRET": "saadTwitterBackend",
+      "CLOUD_NAME": "dbioagvii",
+      "CLOUDINARY_KEY": "287471222848439",
+      "CLOUDINARY_SECRET": "-Gs7SirqKGHFOn5yP55PpA8yXkP",
+      "APP_KEY": "base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "APP_ENV": "production",
+      "DB_CONNECTION": "sqlite"
+    },
+    "analysis": {
+      "framework": "Laravel",
+      "language": "Laravel",
+      "appType": "api",
+      "isMonorepo": false,
+      "monorepoStructure": null,
+      "hasBackend": true,
+      "hasFrontend": false,
+      "frontendFramework": null,
+      "backendFramework": "Laravel",
+      "recommendedDeploymentType": "ecs_app",
+      "envVariables": [],
+      "database": null,
+      "buildCommand": null,
+      "startCommand": null,
+      "port": null,
+      "externalDatabase": {
+        "detected": false,
+        "provider": null,
+        "needsRDS": false
+      }
+    },
+    "repo_env": {},
+    "scanned_env_vars": {},
+    "env_resolution_report": {}
+  },
+  "agent_results": {
+    "deployment_plan": {
+      "resource_order": [
+        "iam_role-38d23911",
+        "ecr-38d23911",
+        "ecs-38d23911",
+        "alb-38d23911"
+      ],
+      "dependencies": {
+        "iam_role-38d23911": [],
+        "ecr-38d23911": [
+          "iam_role-38d23911"
+        ],
+        "ecs-38d23911": [
+          "ecr-38d23911"
+        ],
+        "alb-38d23911": [
+          "ecs-38d23911"
+        ]
+      },
+      "estimated_duration": 144,
+      "app_type": "php",
+      "target_services": [
+        "ecs",
+        "alb",
+        "ecr",
+        "iam_role"
+      ],
+      "total_resources": 4,
+      "reasoning": "Rule-based deterministic planning"
+    },
+    "security_validation": {
+      "passed": true,
+      "violations": [],
+      "warnings": [],
+      "validated_at": "timestamp",
+      "security_score": 100,
+      "reasoning": "Rule-based deterministic validation"
+    },
+    "cost_estimate": {
+      "estimate": {
+        "ecs_ecs-38d23911": 33.43,
+        "elb_alb-38d23911": 22.5,
+        "ecr_ecr-38d23911": 0.1,
+        "iam_iam_role-38d23911": 0.0,
+        "cloudwatch": 3.5
+      },
+      "recommendations": [],
+      "total_cost": 59.53,
+      "potential_savings": 0
+    },
+    "build_result": {
+      "status": "success",
+      "build_type": "docker",
+      "image_uri": "025277631523.dkr.ecr.us-east-1.amazonaws.com/opsynth-38d23911-26ae-49c9-af78-2ed4af51c283:latest",
+      "build_id": "opsynth-docker-38d23911-26ae-49c9-af78-2ed4af51c283:574b9fd4-5bd7-4636-81bb-2c9b1b45c10e"
+    },
+    "monitoring_config": {
+      "dashboard_url": "https://us-east-1.console.aws.amazon.com/cloudwatch/home?region=us-east-1#dashboards:name=devops-ai-alb_ecr_ecs_cluster_ecs_service_iam_role_logs_security_group_target_group_task_definition",
+      "dashboard_name": "devops-ai-alb_ecr_ecs_cluster_ecs_service_iam_role_logs_security_group_target_group_task_definition",
+      "alarms": [
+        "arn:aws:cloudwatch:us-east-1:025277631523:alarm:opsynth-alb-0badcad780a1-unhealthy-targets",
+        "arn:aws:cloudwatch:us-east-1:025277631523:alarm:opsynth-alb-0badcad780a1-5xx-errors",
+        "arn:aws:cloudwatch:us-east-1:025277631523:alarm:opsynth-service-38d23911-26ae-49c9-af78-2ed4af51c283-high-cpu",
+        "arn:aws:cloudwatch:us-east-1:025277631523:alarm:opsynth-service-38d23911-26ae-49c9-af78-2ed4af51c283-high-memory",
+        "arn:aws:cloudwatch:us-east-1:025277631523:alarm:opsynth-service-38d23911-26ae-49c9-af78-2ed4af51c283-low-running-tasks"
+      ],
+      "log_groups": [],
+      "monitoring_enabled": true,
+      "notification_channels_configured": false,
+      "reasoning": "Rule-based deterministic monitoring"
+    }
+  }
+}

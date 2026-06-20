@@ -1,0 +1,6 @@
+.git
+.gitignore
+*.md
+.env.local
+.env.development
+.env.production

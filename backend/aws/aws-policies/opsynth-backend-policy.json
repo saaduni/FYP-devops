@@ -1,0 +1,37 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Action": [
+        "sts:AssumeRole",
+        "organizations:*",
+        "iam:GetRole",
+        "iam:PassRole",
+        "iam:CreateRole",
+        "iam:AttachRolePolicy",
+        "iam:CreateInstanceProfile",
+        "iam:AddRoleToInstanceProfile",
+        "iam:GetInstanceProfile"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Effect": "Allow",
+      "Action": [
+        "ec2:*",
+        "s3:*",
+        "dynamodb:*",
+        "cloudwatch:*",
+        "logs:*",
+        "rds:*",
+        "lambda:*",
+        "elasticloadbalancing:*",
+        "autoscaling:*",
+        "cloudformation:*",
+        "codebuild:*"
+      ],
+      "Resource": "*"
+    }
+  ]
+}

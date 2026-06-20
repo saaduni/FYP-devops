@@ -1,0 +1,72 @@
+{
+  "aiSummary": "The repository is a fullstack application with a Next.js frontend (TypeScript) and a FastAPI backend (Python). Deploy the frontend and backend as separate ECS services, optionally fronted by an Application Load Balancer, and use RDS or SQLite as needed.",
+  "appType": "fullstack",
+  "isDeployable": true,
+  "nonDeployableReason": null,
+  "requiresUserChoice": true,
+  "framework": "Next.js, FastAPI",
+  "language": "TypeScript/JavaScript, Python",
+  "detectedTechStack": "Next.js + FastAPI + TypeScript",
+  "hasFrontend": true,
+  "hasBackend": true,
+  "frontendFramework": "Next.js",
+  "backendFramework": "FastAPI",
+  "database": null,
+  "isMonorepo": true,
+  "monorepoStructure": {
+    "frontend": "frontend/",
+    "backend": "backend/"
+  },
+  "hasDockerfile": false,
+  "buildCommand": "npm run build",
+  "startCommand": "npm start",
+  "installCommand": "npm install && pip install -r backend/requirements.txt",
+  "packageManager": "npm",
+  "ports": [3000, 8000],
+  "envVariables": ["OPENROUTER_API_KEY", "FRONTEND_URL", "BACKEND_URL", "CORS_ORIGINS"],
+  "staticFiles": false,
+  "apiRoutes": false,
+  "recommendedDeploymentType": "ecs_app",
+  "buildspec": "version: 0.2\nphases:\n  install:\n    runtime-versions:\n      nodejs: 18\n      python: 3.11\n    commands:\n      - echo \"Installing Node.js dependencies...\"\n      - cd frontend\n      - npm ci --include=dev\n      - cd ..\n      - echo \"Installing Python dependencies...\"\n      - pip install -r backend/requirements.txt\n  pre_build:\n    commands:\n      - echo \"Running lint checks (optional)\"\n  build:\n    commands:\n      - echo \"Building Next.js frontend...\"\n      - cd frontend\n      - npm run build\n      - cd ..\n      - echo \"FastAPI backend does not require a build step\"\n  post_build:\n    commands:\n      - echo \"Build completed\"\nartifacts:\n  files:\n    - '**/*'\n  base-directory: 'frontend/.next'\ncache:\n  paths:\n    - 'frontend/node_modules/**/*'\n    - 'backend/.venv/**/*'",
+  "deployableComponents": [
+    {
+      "id": "frontend-1",
+      "name": "Frontend",
+      "type": "frontend",
+      "framework": "Next.js",
+      "path": "frontend",
+      "buildCommand": "npm run build",
+      "startCommand": "npm start",
+      "port": 3000,
+      "database": null,
+      "hasApiRoutes": false,
+      "hasDynamicRoutes": false,
+      "recommendedDeploymentType": "ecs_app"
+    },
+    {
+      "id": "backend-1",
+      "name": "Backend",
+      "type": "backend",
+      "framework": "FastAPI",
+      "path": "backend",
+      "buildCommand": null,
+      "startCommand": "uvicorn main:app --host 0.0.0.0 --port 8000",
+      "port": 8000,
+      "database": null,
+      "hasApiRoutes": true,
+      "hasDynamicRoutes": false,
+      "recommendedDeploymentType": "ecs_app"
+    }
+  ],
+  "aiRecommendations": [
+    "Deploy the Next.js frontend to AWS ECS Fargate (or EC2) behind an Application Load Balancer, costing roughly $15‑$30/month for low traffic.",
+    "Run the FastAPI backend on AWS ECS Fargate (or EC2 t3.micro) with a similar cost estimate of $15‑$30/month.",
+    "If a relational database is needed, use AWS RDS (PostgreSQL) db.t3.micro for about $15/month; otherwise SQLite can be used locally."
+  ],
+  "securityNotes": [
+    "Ensure secrets like OPENROUTER_API_KEY are stored in AWS Secrets Manager and referenced via environment variables.",
+    "Configure AWS WAF on the ALB to protect the API endpoints from common web attacks."
+  ],
+  "estimatedComplexity": "moderate",
+  "codeAnalysisVersion": "3.0"
+}

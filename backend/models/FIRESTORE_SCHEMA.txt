@@ -1,0 +1,57 @@
+Firestore Schema
+
+This file documents the validated Firestore-backed models introduced in the
+backend schema layer.
+
+Scope
+
+- Orchestration models remain in backend/core/models.py for in-memory workflow
+  state such as Intent and DeploymentSpecification.
+- Firestore document models live in backend/models/ and use Pydantic
+  validation.
+
+Validated Firestore Models
+
+Tenant
+- File: backend/models/tenant.py
+- Fields: tenant_id, name, primary_user_id, subscription_tier_id,
+  aws_account_id, aws_role_arn, status, created_at, updated_at
+- Validation: tenant identifiers are required; AWS account IDs must be
+  12 digits when present; status is limited to active, suspended, or pending.
+
+Subscription
+- File: backend/models/subscription.py
+- Fields: subscription_id, tenant_id, tier_id, tier_name, status,
+  started_at, current_period_start, current_period_end,
+  cancel_at_period_end, external_customer_id, external_subscription_id,
+  created_at, updated_at
+- Validation: known tier names are enforced through TierName.
+
+SubscriptionTier
+- File: backend/models/subscription.py
+- Fields: tier_id, name, price_monthly, max_ecs_instances,
+  max_deployments_monthly, max_storage_gb, max_bandwidth_gb,
+  can_connect_aws, priority_support, advanced_monitoring
+- Validation: tier limits and pricing are non-negative, with -1 allowed for
+  unlimited capacity fields.
+
+MetricsCostSummary
+- File: backend/models/metrics_cost_summary.py
+- Fields: summary_id, tenant_id, app_id, env_id, period_start, period_end,
+  cpu_avg, memory_avg, requests, error_rate, cost_usd
+- Validation: resource metrics are non-negative; error_rate is constrained to
+  0..100; period_end must not be earlier than period_start.
+
+Shared Validation Layer
+- File: backend/models/base.py
+- FirestoreDocumentModel provides shared Pydantic configuration.
+- validate_firestore_document() validates raw Firestore payloads into typed
+  models.
+- to_firestore() serializes models back into Firestore-safe Python values.
+
+Compatibility Notes
+- backend/core/models.py remains the main import surface for the service layer.
+- backend/api/core/models.py now re-exports backend/core/models.py to avoid
+  duplicated schema definitions.
+- Firestore-backed entities exported from backend/core/models.py are now
+  validated Pydantic models.

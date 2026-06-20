@@ -1,0 +1,4 @@
+{"ts": "2026-06-04T07:38:19.255016", "deployment_id": "491e713e-a1e3-4064-9235-34328756e2e9", "stage": "deployment_planner", "level": "info", "message": "Initializing deployment pipeline..."}
+{"ts": "2026-06-04T07:38:22.404715", "deployment_id": "491e713e-a1e3-4064-9235-34328756e2e9", "stage": "security_agent", "level": "info", "message": "Validating AWS permissions..."}
+{"ts": "2026-06-04T07:58:41.438550", "deployment_id": "491e713e-a1e3-4064-9235-34328756e2e9", "stage": "deployment_planner", "level": "info", "message": "Initializing deployment pipeline..."}
+{"ts": "2026-06-04T07:58:43.966519", "deployment_id": "491e713e-a1e3-4064-9235-34328756e2e9", "stage": "security_agent", "level": "info", "message": "Validating AWS permissions..."}

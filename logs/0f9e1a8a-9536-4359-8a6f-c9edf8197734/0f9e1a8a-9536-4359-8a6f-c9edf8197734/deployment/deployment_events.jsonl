@@ -1,0 +1,2 @@
+{"ts": "2026-06-05T21:16:49.111492", "deployment_id": "719b002d-bb73-429c-a7f3-8ab428cf17d6", "stage": "deployment_planner", "level": "info", "message": "Initializing deployment pipeline..."}
+{"ts": "2026-06-05T21:16:51.867388", "deployment_id": "719b002d-bb73-429c-a7f3-8ab428cf17d6", "stage": "security_agent", "level": "info", "message": "Validating AWS permissions..."}

@@ -1,0 +1,1 @@
+ssh -i devops-ai-key.pem ec2-user@54.205.155.175

@@ -1,0 +1,57 @@
+{
+    "aiSummary": "This is a simple Next.js application with SSR enabled (output: 'standalone') for testing environment variables. It has no API routes, no dynamic routes, and no backend dependencies, making it a lightweight frontend-only app that requires a Node.js runtime for deployment.",
+    "appType": "frontend_only",
+    "isDeployable": true,
+    "nonDeployableReason": null,
+    "requiresUserChoice": false,
+    "framework": "Next.js",
+    "language": "TypeScript",
+    "detectedTechStack": "Next.js (SSR) with TypeScript",
+    "hasFrontend": true,
+    "hasBackend": false,
+    "frontendFramework": "Next.js",
+    "backendFramework": null,
+    "database": null,
+    "isMonorepo": false,
+    "monorepoStructure": null,
+    "hasDockerfile": false,
+    "buildCommand": "npm run build",
+    "startCommand": "npm start -p ${PORT:-3000}",
+    "installCommand": "npm ci --include=dev || npm install --include=dev",
+    "packageManager": "npm",
+    "ports": [3000],
+    "envVariables": ["APP_NAME", "APP_VERSION", "ENABLE_ANALYTICS", "PORT"],
+    "staticFiles": false,
+    "apiRoutes": false,
+    "recommendedDeploymentType": "ecs_app",
+    "buildspec": "version: 0.2\nphases:\n  install:\n    runtime-versions:\n      nodejs: 18\n    commands:\n      - echo \"Installing all dependencies including devDependencies...\"\n      - npm ci --include=dev || npm install --include=dev\n  build:\n    commands:\n      - echo \"Building Next.js application...\"\n      - npm run build\n  post_build:\n    commands:\n      - echo \"Build completed\"\n      - ls -la .next/standalone\n      - ls -la .next/static\nartifacts:\n  files:\n    - '**/*'\n  base-directory: '.next/standalone'\ncache:\n  paths:\n    - 'node_modules/**/*'",
+    "deployableComponents": [
+        {
+            "id": "frontend-nextjs",
+            "name": "Frontend (Next.js SSR)",
+            "type": "frontend",
+            "framework": "Next.js",
+            "path": "/",
+            "buildCommand": "npm run build",
+            "startCommand": "npm start -p ${PORT:-3000}",
+            "port": 3000,
+            "database": null,
+            "hasApiRoutes": false,
+            "hasDynamicRoutes": false,
+            "recommendedDeploymentType": "ecs_app"
+        }
+    ],
+    "aiRecommendations": [
+        "Deploy this Next.js SSR app on AWS ECS Fargate using ARM64 (Graviton) with 0.5 vCPU and 1GB RAM for ~$15-25/month, auto-scaling based on traffic.",
+        "Place an AWS CloudFront CDN in front of the ECS service for global edge caching at ~$5-10/month.",
+        "Store environment variables (APP_NAME, APP_VERSION, ENABLE_ANALYTICS) in AWS Secrets Manager or Systems Manager Parameter Store for secure access.",
+        "Use AWS CodePipeline with CodeBuild to automate builds and deployments to ECS."
+    ],
+    "securityNotes": [
+        "No .env.example found — ensure secrets like API keys are managed with AWS Secrets Manager.",
+        "Enable AWS WAF on CloudFront to protect against common web exploits.",
+        "Restrict ECS task execution role to least-privilege policies for S3, Secrets Manager, and CloudWatch."
+    ],
+    "estimatedComplexity": "simple",
+    "codeAnalysisVersion": "3.0"
+}

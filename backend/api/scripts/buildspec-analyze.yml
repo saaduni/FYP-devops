@@ -1,0 +1,46 @@
+version: 0.2
+
+env:
+  variables:
+    APP_ID: ""
+    RESULTS_BUCKET: ""
+
+phases:
+  install:
+    runtime-versions:
+      python: 3.11
+    commands:
+      - echo "Installing analysis dependencies..."
+      - pip install pyyaml toml
+
+  pre_build:
+    commands:
+      - echo "Repository cloned to $CODEBUILD_SRC_DIR"
+      - echo "App ID is $APP_ID"
+      - ls -la $CODEBUILD_SRC_DIR
+
+  build:
+    commands:
+      - echo "Starting repository analysis..."
+      - python $CODEBUILD_SRC_DIR_SCRIPTS/analyze_repo.py
+          --repo-path $CODEBUILD_SRC_DIR
+          --output /tmp/analysis.json
+          --app-id $APP_ID
+
+  post_build:
+    commands:
+      - echo "Uploading analysis results to S3..."
+      - |
+        if [ -n "$RESULTS_BUCKET" ]; then
+          aws s3 cp /tmp/analysis.json s3://$RESULTS_BUCKET/analyses/$APP_ID/latest.json
+          aws s3 cp /tmp/analysis.json s3://$RESULTS_BUCKET/analyses/$APP_ID/$(date +%Y%m%d-%H%M%S).json
+          echo "Results uploaded to s3://$RESULTS_BUCKET/analyses/$APP_ID/latest.json"
+        else
+          echo "No RESULTS_BUCKET specified, skipping S3 upload"
+        fi
+      - cat /tmp/analysis.json
+
+artifacts:
+  files:
+    - /tmp/analysis.json
+  discard-paths: yes

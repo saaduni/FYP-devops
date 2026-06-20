@@ -1,0 +1,24 @@
+{"ts": "2026-05-25T19:05:11.160349", "deployment_id": "c26c8c3e-c601-4749-9339-1cf50dc576bf", "stage": "security_agent", "level": "info", "message": "Running security validation..."}
+{"ts": "2026-05-25T19:05:12.944154", "deployment_id": "c26c8c3e-c601-4749-9339-1cf50dc576bf", "stage": "deployment_planner", "level": "info", "message": "Agent 1/7: Analyzing requirements and planning resources..."}
+{"ts": "2026-05-25T19:05:14.259945", "deployment_id": "c26c8c3e-c601-4749-9339-1cf50dc576bf", "stage": "deployment_planner", "level": "info", "message": "Planning complete: 4 resources, ~72s estimated"}
+{"ts": "2026-05-25T19:05:15.605054", "deployment_id": "c26c8c3e-c601-4749-9339-1cf50dc576bf", "stage": "security_agent", "level": "info", "message": "Agent 2/7: Validating security policies..."}
+{"ts": "2026-05-25T19:05:16.931590", "deployment_id": "c26c8c3e-c601-4749-9339-1cf50dc576bf", "stage": "security_agent", "level": "info", "message": "Security validated: score 100/100, 0 warnings"}
+{"ts": "2026-05-25T19:05:18.259609", "deployment_id": "c26c8c3e-c601-4749-9339-1cf50dc576bf", "stage": "cost_optimizer", "level": "info", "message": "Agent 3/7: Estimating costs and finding savings..."}
+{"ts": "2026-05-25T19:05:19.669336", "deployment_id": "c26c8c3e-c601-4749-9339-1cf50dc576bf", "stage": "cost_optimizer", "level": "info", "message": "Cost estimate: $59.53/month"}
+{"ts": "2026-05-25T19:05:21.235059", "deployment_id": "c26c8c3e-c601-4749-9339-1cf50dc576bf", "stage": "approval_gate", "level": "info", "message": "Approval required: $59.53/mo exceeds $50.00 threshold"}
+{"ts": "2026-05-25T19:05:22.627343", "deployment_id": "c26c8c3e-c601-4749-9339-1cf50dc576bf", "stage": "approval_gate", "level": "info", "message": "Deployment paused: Cost $59.53/mo exceeds threshold $50.00"}
+{"ts": "2026-05-25T19:05:35.249509", "deployment_id": "c26c8c3e-c601-4749-9339-1cf50dc576bf", "stage": "security_agent", "level": "info", "message": "Running security validation..."}
+{"ts": "2026-05-25T19:05:36.929309", "deployment_id": "c26c8c3e-c601-4749-9339-1cf50dc576bf", "stage": "deployment_planner", "level": "info", "message": "Agent 1/7: Analyzing requirements and planning resources..."}
+{"ts": "2026-05-25T19:05:38.272002", "deployment_id": "c26c8c3e-c601-4749-9339-1cf50dc576bf", "stage": "deployment_planner", "level": "info", "message": "Planning complete: 4 resources, ~72s estimated"}
+{"ts": "2026-05-25T19:05:39.638091", "deployment_id": "c26c8c3e-c601-4749-9339-1cf50dc576bf", "stage": "security_agent", "level": "info", "message": "Agent 2/7: Validating security policies..."}
+{"ts": "2026-05-25T19:05:40.945614", "deployment_id": "c26c8c3e-c601-4749-9339-1cf50dc576bf", "stage": "security_agent", "level": "info", "message": "Security validated: score 100/100, 0 warnings"}
+{"ts": "2026-05-25T19:05:42.306449", "deployment_id": "c26c8c3e-c601-4749-9339-1cf50dc576bf", "stage": "cost_optimizer", "level": "info", "message": "Agent 3/7: Estimating costs and finding savings..."}
+{"ts": "2026-05-25T19:05:43.643823", "deployment_id": "c26c8c3e-c601-4749-9339-1cf50dc576bf", "stage": "cost_optimizer", "level": "info", "message": "Cost estimate: $59.53/month"}
+{"ts": "2026-05-25T19:05:45.026888", "deployment_id": "c26c8c3e-c601-4749-9339-1cf50dc576bf", "stage": "approval_gate", "level": "info", "message": "Cost approved by user — proceeding with deployment"}
+{"ts": "2026-05-25T19:05:46.377816", "deployment_id": "c26c8c3e-c601-4749-9339-1cf50dc576bf", "stage": "build_agent", "level": "info", "message": "Cloning source repository for build validation..."}
+{"ts": "2026-05-25T19:05:48.765239", "deployment_id": "c26c8c3e-c601-4749-9339-1cf50dc576bf", "stage": "build_agent", "level": "info", "message": "Cloning Icecubesaad/testing-fullstack..."}
+{"ts": "2026-05-25T19:05:53.903439", "deployment_id": "c26c8c3e-c601-4749-9339-1cf50dc576bf", "stage": "build_agent", "level": "info", "message": "Validating build plan before provisioning infrastructure..."}
+{"ts": "2026-05-25T19:05:56.273618", "deployment_id": "c26c8c3e-c601-4749-9339-1cf50dc576bf", "stage": "build_agent", "level": "info", "message": "AI is determining the optimal build configuration..."}
+{"ts": "2026-05-25T19:06:24.272200", "deployment_id": "c26c8c3e-c601-4749-9339-1cf50dc576bf", "stage": "build_agent", "level": "info", "message": "Repairing Dockerfile with AI guardrails..."}
+{"ts": "2026-05-25T19:06:50.924723", "deployment_id": "c26c8c3e-c601-4749-9339-1cf50dc576bf", "stage": "build_agent", "level": "info", "message": "Repairing Dockerfile with AI guardrails..."}
+{"ts": "2026-05-25T19:07:24.985346", "deployment_id": "c26c8c3e-c601-4749-9339-1cf50dc576bf", "stage": "deployment_planner", "level": "error", "message": "Deployment failed: Dockerfile validation failed:\n  - Runtime contract validation FAILED:\n  - ecs_app target must not use static container mode next_static_export. No previous version to rollback to."}

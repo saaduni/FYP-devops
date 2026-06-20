@@ -1,0 +1,82 @@
+{
+  "status": "dry_run",
+  "mode": "fullstack_coupled",
+  "is_fullstack_coupled": true,
+  "components": [
+    {
+      "id": "client",
+      "path": "client",
+      "type": "frontend",
+      "framework": "Next.js",
+      "confidence": "medium",
+      "hasApi": false,
+      "hasDatabase": false,
+      "buildCommand": null,
+      "startCommand": null,
+      "port": null
+    },
+    {
+      "id": "server",
+      "path": "server",
+      "type": "backend",
+      "framework": "Express.js",
+      "confidence": "medium",
+      "hasApi": true,
+      "hasDatabase": true,
+      "buildCommand": null,
+      "startCommand": null,
+      "port": null
+    }
+  ],
+  "deployment_type": "ecs_app",
+  "phases": [
+    {
+      "agent": "infrastructure_agent",
+      "description": "Provision ECS cluster + ALB + ECR + IAM role + SG for backend"
+    },
+    {
+      "agent": "build_agent",
+      "description": "Clone repo, generate Dockerfile for backend, build & push to ECR"
+    },
+    {
+      "agent": "build_agent",
+      "description": "Register ECS task definition with env vars, create service"
+    },
+    {
+      "agent": "fullstack_orchestrator",
+      "description": "Discover backend URL from ALB DNS"
+    },
+    {
+      "agent": "infrastructure_agent",
+      "description": "Provision S3 bucket + CloudFront for frontend"
+    },
+    {
+      "agent": "build_agent",
+      "description": "Build frontend with API_BASE_URL injected, upload to S3, invalidate CF"
+    },
+    {
+      "agent": "fullstack_orchestrator",
+      "description": "Update backend CORS env vars with frontend CloudFront URL"
+    },
+    {
+      "agent": "fullstack_orchestrator",
+      "description": "Re-deploy backend with CORS_FRONTEND_URL"
+    },
+    {
+      "agent": "fullstack_orchestrator",
+      "description": "Health check both components"
+    }
+  ],
+  "env_resolution": {
+    "backend_env_count": 7,
+    "frontend_env_count": 2,
+    "scanned_vars": [
+      "SECRET",
+      "SERVER_URL",
+      "CLOUDINARY_SECRET",
+      "CLOUD_NAME",
+      "CLOUDINARY_KEY",
+      "DATABASE_URL"
+    ]
+  }
+}

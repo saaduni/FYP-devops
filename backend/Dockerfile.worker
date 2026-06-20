@@ -1,0 +1,14 @@
+FROM python:3.12-slim
+WORKDIR /app
+COPY requirements-prod.txt ./requirements.txt
+RUN pip install --no-cache-dir -r requirements.txt
+COPY api ./api
+COPY agents ./agents
+COPY aws ./aws
+COPY core ./core
+COPY models ./models
+COPY services ./services
+COPY tasks ./tasks
+COPY celery_app.py ./
+ENV PYTHONPATH=/app/api:/app
+CMD ["celery", "-A", "celery_app:celery_app", "worker", "--pool", "prefork", "--concurrency", "4", "--loglevel", "info", "--queues", "celery"]

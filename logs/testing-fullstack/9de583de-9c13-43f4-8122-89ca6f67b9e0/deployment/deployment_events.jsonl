@@ -1,0 +1,27 @@
+{"ts": "2026-05-25T18:35:10.407368", "deployment_id": "a9b51c43-1e06-4da4-8c4b-3ea668783da8", "stage": "security_agent", "level": "info", "message": "Running security validation..."}
+{"ts": "2026-05-25T18:35:12.363820", "deployment_id": "a9b51c43-1e06-4da4-8c4b-3ea668783da8", "stage": "deployment_planner", "level": "info", "message": "Agent 1/7: Analyzing requirements and planning resources..."}
+{"ts": "2026-05-25T18:35:13.694987", "deployment_id": "a9b51c43-1e06-4da4-8c4b-3ea668783da8", "stage": "deployment_planner", "level": "info", "message": "Planning complete: 4 resources, ~72s estimated"}
+{"ts": "2026-05-25T18:35:15.116382", "deployment_id": "a9b51c43-1e06-4da4-8c4b-3ea668783da8", "stage": "security_agent", "level": "info", "message": "Agent 2/7: Validating security policies..."}
+{"ts": "2026-05-25T18:35:16.503093", "deployment_id": "a9b51c43-1e06-4da4-8c4b-3ea668783da8", "stage": "security_agent", "level": "info", "message": "Security validated: score 100/100, 0 warnings"}
+{"ts": "2026-05-25T18:35:17.918816", "deployment_id": "a9b51c43-1e06-4da4-8c4b-3ea668783da8", "stage": "cost_optimizer", "level": "info", "message": "Agent 3/7: Estimating costs and finding savings..."}
+{"ts": "2026-05-25T18:35:19.248856", "deployment_id": "a9b51c43-1e06-4da4-8c4b-3ea668783da8", "stage": "cost_optimizer", "level": "info", "message": "Cost estimate: $59.53/month"}
+{"ts": "2026-05-25T18:35:20.749201", "deployment_id": "a9b51c43-1e06-4da4-8c4b-3ea668783da8", "stage": "approval_gate", "level": "info", "message": "Approval required: $59.53/mo exceeds $50.00 threshold"}
+{"ts": "2026-05-25T18:35:22.162517", "deployment_id": "a9b51c43-1e06-4da4-8c4b-3ea668783da8", "stage": "approval_gate", "level": "info", "message": "Deployment paused: Cost $59.53/mo exceeds threshold $50.00"}
+{"ts": "2026-05-25T18:35:42.268640", "deployment_id": "a9b51c43-1e06-4da4-8c4b-3ea668783da8", "stage": "security_agent", "level": "info", "message": "Running security validation..."}
+{"ts": "2026-05-25T18:35:44.508583", "deployment_id": "a9b51c43-1e06-4da4-8c4b-3ea668783da8", "stage": "deployment_planner", "level": "info", "message": "Agent 1/7: Analyzing requirements and planning resources..."}
+{"ts": "2026-05-25T18:35:46.466807", "deployment_id": "a9b51c43-1e06-4da4-8c4b-3ea668783da8", "stage": "deployment_planner", "level": "info", "message": "Planning complete: 4 resources, ~72s estimated"}
+{"ts": "2026-05-25T18:35:48.319143", "deployment_id": "a9b51c43-1e06-4da4-8c4b-3ea668783da8", "stage": "security_agent", "level": "info", "message": "Agent 2/7: Validating security policies..."}
+{"ts": "2026-05-25T18:35:49.788025", "deployment_id": "a9b51c43-1e06-4da4-8c4b-3ea668783da8", "stage": "security_agent", "level": "info", "message": "Security validated: score 100/100, 0 warnings"}
+{"ts": "2026-05-25T18:35:51.170072", "deployment_id": "a9b51c43-1e06-4da4-8c4b-3ea668783da8", "stage": "cost_optimizer", "level": "info", "message": "Agent 3/7: Estimating costs and finding savings..."}
+{"ts": "2026-05-25T18:35:52.559011", "deployment_id": "a9b51c43-1e06-4da4-8c4b-3ea668783da8", "stage": "cost_optimizer", "level": "info", "message": "Cost estimate: $59.53/month"}
+{"ts": "2026-05-25T18:35:54.172065", "deployment_id": "a9b51c43-1e06-4da4-8c4b-3ea668783da8", "stage": "approval_gate", "level": "info", "message": "Cost approved by user — proceeding with deployment"}
+{"ts": "2026-05-25T18:35:55.688275", "deployment_id": "a9b51c43-1e06-4da4-8c4b-3ea668783da8", "stage": "build_agent", "level": "info", "message": "Cloning source repository for build validation..."}
+{"ts": "2026-05-25T18:35:57.819235", "deployment_id": "a9b51c43-1e06-4da4-8c4b-3ea668783da8", "stage": "build_agent", "level": "info", "message": "Cloning Icecubesaad/testing-fullstack..."}
+{"ts": "2026-05-25T18:36:04.987578", "deployment_id": "a9b51c43-1e06-4da4-8c4b-3ea668783da8", "stage": "build_agent", "level": "info", "message": "Validating build plan before provisioning infrastructure..."}
+{"ts": "2026-05-25T18:36:07.758606", "deployment_id": "a9b51c43-1e06-4da4-8c4b-3ea668783da8", "stage": "build_agent", "level": "info", "message": "AI is determining the optimal build configuration..."}
+{"ts": "2026-05-25T18:36:36.835033", "deployment_id": "a9b51c43-1e06-4da4-8c4b-3ea668783da8", "stage": "infrastructure_agent", "level": "info", "message": "Agent 5/7: Provisioning AWS infrastructure..."}
+{"ts": "2026-05-25T18:36:55.781845", "deployment_id": "a9b51c43-1e06-4da4-8c4b-3ea668783da8", "stage": "infrastructure_agent", "level": "info", "message": "✓ ECR repository ready"}
+{"ts": "2026-05-25T18:36:57.215832", "deployment_id": "a9b51c43-1e06-4da4-8c4b-3ea668783da8", "stage": "infrastructure_agent", "level": "info", "message": "✓ CloudWatch log group ready"}
+{"ts": "2026-05-25T18:36:58.997868", "deployment_id": "a9b51c43-1e06-4da4-8c4b-3ea668783da8", "stage": "infrastructure_agent", "level": "info", "message": "✓ IAM execution role ready"}
+{"ts": "2026-05-25T18:37:00.544518", "deployment_id": "a9b51c43-1e06-4da4-8c4b-3ea668783da8", "stage": "infrastructure_agent", "level": "info", "message": "✓ IAM task role ready"}
+{"ts": "2026-05-25T18:37:02.346742", "deployment_id": "a9b51c43-1e06-4da4-8c4b-3ea668783da8", "stage": "infrastructure_agent", "level": "info", "message": "✓ VPC and subnets configured"}

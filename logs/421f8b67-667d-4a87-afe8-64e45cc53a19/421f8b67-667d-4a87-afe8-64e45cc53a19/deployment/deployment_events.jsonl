@@ -1,0 +1,8 @@
+{"ts": "2026-05-23T21:36:03.616713", "deployment_id": "93bee7fe-ade9-4c43-8669-4483eaa14be1", "stage": "deployment_planner", "level": "info", "message": "Initializing deployment pipeline..."}
+{"ts": "2026-05-23T21:36:06.087750", "deployment_id": "93bee7fe-ade9-4c43-8669-4483eaa14be1", "stage": "security_agent", "level": "info", "message": "Validating AWS permissions..."}
+{"ts": "2026-05-23T21:37:33.512066", "deployment_id": "93bee7fe-ade9-4c43-8669-4483eaa14be1", "stage": "deployment_planner", "level": "info", "message": "Initializing deployment pipeline..."}
+{"ts": "2026-05-23T21:37:35.858451", "deployment_id": "93bee7fe-ade9-4c43-8669-4483eaa14be1", "stage": "security_agent", "level": "info", "message": "Validating AWS permissions..."}
+{"ts": "2026-05-23T21:47:28.458722", "deployment_id": "65592c95-9292-4977-ab84-7eb66fe61329", "stage": "deployment_planner", "level": "info", "message": "Initializing deployment pipeline..."}
+{"ts": "2026-05-23T21:47:29.051638", "deployment_id": "65592c95-9292-4977-ab84-7eb66fe61329", "stage": "security_agent", "level": "info", "message": "Validating AWS permissions..."}
+{"ts": "2026-05-23T21:47:55.662433", "deployment_id": "65592c95-9292-4977-ab84-7eb66fe61329", "stage": "deployment_planner", "level": "info", "message": "Initializing deployment pipeline..."}
+{"ts": "2026-05-23T21:47:57.417030", "deployment_id": "65592c95-9292-4977-ab84-7eb66fe61329", "stage": "security_agent", "level": "info", "message": "Validating AWS permissions..."}

@@ -1,0 +1,34 @@
+# Agents Dependencies - CrewAI Multi-Agent System
+# Python 3.12 Compatible
+
+# CrewAI Framework
+crewai>=0.28.0
+crewai-tools>=0.4.0
+
+# LangChain for LLM orchestration
+langchain>=0.1.10
+langchain-community>=0.0.25
+langchain-core>=0.1.30
+langchain-openai>=0.0.8
+langchain-anthropic>=0.1.4
+
+# Agent Tools and Utilities
+pydantic>=2.6.0
+tiktoken>=0.6.0
+
+# AWS Integration for Agents
+boto3>=1.34.0
+
+# Machine Learning for Predictions
+scikit-learn>=1.4.0
+numpy>=1.26.0
+pandas>=2.2.0
+
+# Async Processing
+aiohttp>=3.9.3
+
+# Configuration
+python-dotenv>=1.0.0
+
+# Logging
+structlog>=24.1.0

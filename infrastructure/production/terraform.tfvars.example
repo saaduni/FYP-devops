@@ -1,0 +1,10 @@
+aws_region                  = "us-east-1"
+project_name                = "devops-ai"
+environment                 = "production"
+enable_https                = true
+alb_certificate_arn         = "arn:aws:acm:us-east-1:123456789012:certificate/replace-me"
+enable_cloudfront           = true
+cloudfront_aliases          = ["app.example.com"]
+cloudfront_certificate_arn  = "arn:aws:acm:us-east-1:123456789012:certificate/replace-me"
+enable_alb_access_logs      = false
+enable_cloudfront_logging   = false

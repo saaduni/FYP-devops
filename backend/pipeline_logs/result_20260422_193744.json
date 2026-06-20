@@ -1,0 +1,31 @@
+{
+  "deployment_id": "04b5ea5f-2298-4b04-a233-afa8ea97bf60",
+  "deployment_mode": "fullstack_bundle",
+  "status": "failed",
+  "component_runs": [
+    {
+      "componentId": "client",
+      "path": "client",
+      "type": "frontend",
+      "status": "pending",
+      "url": null,
+      "logsRef": null,
+      "startedAt": null,
+      "completedAt": null,
+      "errorDetails": null
+    },
+    {
+      "componentId": "server",
+      "path": "server",
+      "type": "backend",
+      "status": "failed",
+      "url": null,
+      "logsRef": null,
+      "startedAt": "2026-04-22T19:38:02.615528",
+      "completedAt": "2026-04-22T19:38:44.085325",
+      "errorDetails": "An error occurred (InvalidParameterException) when calling the CreateCluster operation: Unable to assume the service linked role. Please verify that the ECS service linked role exists."
+    }
+  ],
+  "backend_url": null,
+  "frontend_url": null
+}

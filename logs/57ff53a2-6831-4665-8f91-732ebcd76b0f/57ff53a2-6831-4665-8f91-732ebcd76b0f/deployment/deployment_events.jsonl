@@ -1,0 +1,3 @@
+{"ts": "2026-05-23T18:24:56.056001", "deployment_id": "c7e6ffe5-9ad5-4dde-9cf5-3a7995e43979", "stage": "deployment_planner", "level": "info", "message": "Initializing deployment pipeline..."}
+{"ts": "2026-05-23T18:24:59.997464", "deployment_id": "c7e6ffe5-9ad5-4dde-9cf5-3a7995e43979", "stage": "security_agent", "level": "info", "message": "Validating AWS permissions..."}
+{"ts": "2026-05-23T18:25:07.065546", "deployment_id": "c7e6ffe5-9ad5-4dde-9cf5-3a7995e43979", "stage": "deployment_planner", "level": "error", "message": "Deployment failed: Failed to assume role in account 686458136386: The security token included in the request is invalid.. No previous version to rollback to."}

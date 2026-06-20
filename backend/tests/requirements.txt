@@ -1,0 +1,36 @@
+# Testing Dependencies
+# Python 3.12 Compatible
+
+# Core Testing Framework
+pytest>=8.0.0
+pytest-asyncio>=0.23.0
+pytest-cov>=4.1.0
+pytest-mock>=3.12.0
+
+# API Testing
+httpx>=0.27.0
+requests>=2.31.0
+
+# AWS Testing
+moto>=4.2.14
+boto3-stubs>=1.34.0
+
+# Performance Testing
+locust>=2.20.0
+pytest-benchmark>=4.0.0
+
+# Security Testing
+bandit>=1.7.5
+safety>=3.0.0
+
+# Test Data and Fixtures
+factory-boy>=3.3.0
+faker>=22.0.0
+
+# Test Utilities
+freezegun>=1.4.0
+responses>=0.25.0
+
+# Coverage and Reporting
+coverage>=7.4.0
+pytest-html>=4.1.1

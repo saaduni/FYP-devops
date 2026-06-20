@@ -1,0 +1,56 @@
+{
+    "aiSummary": "This is a simple Next.js 14 application designed to test environment variables. It uses the 'standalone' output mode, requiring a Node.js server to run. Deploy on AWS ECS Fargate for a scalable, cost-effective solution.",
+    "appType": "frontend_only",
+    "isDeployable": true,
+    "nonDeployableReason": null,
+    "requiresUserChoice": false,
+    "framework": "Next.js",
+    "language": "TypeScript/JavaScript",
+    "detectedTechStack": "Next.js 14 + React 18 + TypeScript",
+    "hasFrontend": true,
+    "hasBackend": false,
+    "frontendFramework": "Next.js",
+    "backendFramework": null,
+    "database": null,
+    "isMonorepo": false,
+    "monorepoStructure": null,
+    "hasDockerfile": false,
+    "buildCommand": "next build",
+    "startCommand": "next start -p ${PORT:-3000}",
+    "installCommand": "npm install --include=dev",
+    "packageManager": "npm",
+    "ports": [3000],
+    "envVariables": ["APP_NAME", "APP_VERSION", "ENABLE_ANALYTICS"],
+    "staticFiles": false,
+    "apiRoutes": false,
+    "recommendedDeploymentType": "ecs_app",
+    "buildspec": "version: 0.2\nphases:\n  install:\n    runtime-versions:\n      nodejs: 18\n    commands:\n      - echo \"Installing all dependencies including devDependencies...\"\n      - npm cache clean --force || true\n      - npm install --include=dev --legacy-peer-deps\n      - npm list --depth=0\n  build:\n    commands:\n      - echo \"Building Next.js application with standalone output...\"\n      - npm run build\n  post_build:\n    commands:\n      - echo \"Build completed\"\n      - ls -la .next/standalone/\nartifacts:\n  files:\n    - '**/*'\n  base-directory: '.next/standalone'\ncache:\n  paths:\n    - 'node_modules/**/*'",
+    "deployableComponents": [
+        {
+            "id": "env-test-app-frontend",
+            "name": "env-test-app",
+            "type": "frontend",
+            "framework": "Next.js",
+            "path": "/",
+            "buildCommand": "next build",
+            "startCommand": "next start -p ${PORT:-3000}",
+            "port": 3000,
+            "database": null,
+            "hasApiRoutes": false,
+            "hasDynamicRoutes": false,
+            "recommendedDeploymentType": "ecs_app"
+        }
+    ],
+    "aiRecommendations": [
+        "Deploy this Next.js app on AWS ECS Fargate (ARM64, 0.5 vCPU, 1GB RAM) for $15-25/month with auto-scaling and CloudFront CDN for global edge delivery.",
+        "Use AWS Secrets Manager to securely store environment variables (APP_NAME, APP_VERSION, ENABLE_ANALYTICS) and inject them into the ECS task definition.",
+        "Enable AWS CloudWatch Logs for centralized logging and monitoring of the application."
+    ],
+    "securityNotes": [
+        "No .env.example found — ensure secrets are managed with AWS Secrets Manager, not hardcoded.",
+        "Configure AWS WAF in front of CloudFront to protect against common web exploits.",
+        "Use AWS IAM roles with least privilege for ECS task execution."
+    ],
+    "estimatedComplexity": "simple",
+    "codeAnalysisVersion": "3.0"
+}
